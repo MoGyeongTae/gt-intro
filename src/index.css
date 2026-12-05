@@ -32,6 +32,16 @@
   /* 밝은 배경 위 구분선 */
   --color-line: #e7e1d6;
 
+  /* 카드 공통 (경력·그 외 프로젝트) */
+  /* 본문: 흐린 회색 대신 읽기 편한 차콜 */
+  --color-body: #3a3733;
+  /* 메타 배지 (기여도·참여 인원·진행중): 웜 크림 배경 + 다크 브라운 글자 */
+  --color-badge: #fbf0dc;
+  --color-badge-fg: #8a4b12;
+  /* 기술 칩: 아주 옅은 웜 베이지 */
+  --color-chip: #f4efe6;
+  --color-chip-fg: #5c554b;
+
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
 
   /* 패널 모서리 */

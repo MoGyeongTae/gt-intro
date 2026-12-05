@@ -3,7 +3,7 @@ import Panel from "../components/Panel";
 import Reveal from "../components/Reveal";
 import SectionTitle from "../components/SectionTitle";
 import ExternalLink from "../components/ExternalLink";
-import { GitHubIcon } from "./Projects";
+import { GitHubIcon } from "../components/Card";
 
 export default function Contact() {
   const { email, github, blog } = profile.contact;

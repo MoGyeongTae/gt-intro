@@ -4,7 +4,7 @@ import Reveal from "../components/Reveal";
 import SectionTitle from "../components/SectionTitle";
 
 export default function About() {
-  const { lead, points } = profile.about;
+  const { lead, paragraphs } = profile.about;
   return (
     <Panel id="about" tone="dark">
       <SectionTitle eyebrow="About" dark>
@@ -12,33 +12,19 @@ export default function About() {
       </SectionTitle>
       {/* 모바일: 사진 → 글 (세로), 데스크톱: 글 | 사진 (사진은 스크롤해도 옆에 붙어 있음) */}
       <div className="flex flex-col-reverse gap-12 md:flex-row md:items-start md:gap-14">
-        <div className="max-w-3xl flex-1">
-          {/* 첫 문장 크게 → 짧은 앰버 선으로 아래 항목들과 이어 줌 */}
+        {/* 굵은 첫 문장 → 자연스럽게 이어지는 문단들 */}
+        <div className="max-w-3xl flex-1 space-y-5 text-lg leading-[1.8] text-on-dark-body">
           <Reveal
             as="p"
             className="text-xl leading-relaxed font-semibold text-on-dark sm:text-2xl sm:leading-snug"
           >
             {lead}
           </Reveal>
-          <span aria-hidden className="mt-8 block h-0.5 w-10 rounded-full bg-accent-light/70" />
-
-          {/* 소제목(왼쪽) + 본문(오른쪽) — 번호로 리듬을 줌 */}
-          <dl className="mt-4">
-            {points.map((pt, i) => (
-              <Reveal
-                key={pt.title}
-                className="border-b border-line-dark/70 py-7 last:border-b-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-8"
-              >
-                <dt className="flex items-baseline gap-2.5 font-bold text-on-dark sm:flex-col sm:gap-1.5">
-                  <span className="font-mono text-xs font-medium tracking-wider text-accent-light/80 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="leading-snug">{pt.title}</span>
-                </dt>
-                <dd className="mt-3 leading-[1.75] text-on-dark-body sm:mt-0">{pt.body}</dd>
-              </Reveal>
-            ))}
-          </dl>
+          {paragraphs.map((p, i) => (
+            <Reveal as="p" key={i}>
+              {p}
+            </Reveal>
+          ))}
         </div>
         <Reveal className="w-full max-w-60 self-center md:sticky md:top-28 md:w-64 md:max-w-none md:shrink-0 md:self-start">
           <Photo />
