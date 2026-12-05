@@ -44,6 +44,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="top"
+      data-tone="dark"
       className="sticky top-0 flex min-h-svh items-center overflow-hidden bg-dark text-on-dark"
     >
       {/* 배경: 흐르는 오로라 + 커서 스포트라이트. 처음 들어올 때 살짝 줌아웃됩니다. */}
@@ -58,8 +59,10 @@ export default function Hero() {
         */}
         <div className="flex flex-col">
           {/* 코드 주석처럼 보이는 인사말 (// 는 장식이라 스크린리더에서 숨김) */}
-          <p className="hero-intro font-mono text-sm font-semibold tracking-wide text-accent-light sm:text-base">
-            <span aria-hidden className="mr-2 text-on-dark-muted/60">
+          {/* "//"만 고정폭 글꼴. 한글까지 고정폭(font-mono)으로 쓰면 대체 글꼴의 글자 폭·자간 때문에
+              "안녕 하세요"처럼 띄어 보여서 인사말은 본문 글꼴로 씀 */}
+          <p className="hero-intro text-sm font-semibold text-accent-light sm:text-base">
+            <span aria-hidden className="mr-2 font-mono text-on-dark-muted/60">
               //
             </span>
             안녕하세요

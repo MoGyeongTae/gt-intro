@@ -22,6 +22,8 @@
   --color-muted: #6b6862;
   --color-on-dark: #ffffff;
   --color-on-dark-muted: #b4b0a8;
+  /* 어두운 배경 위 긴 본문 (muted보다 밝아 오래 읽어도 편함) */
+  --color-on-dark-body: #d9d6d0;
 
   /* 포인트 색 (밝은 배경용 / 어두운 배경용) */
   --color-accent: #b45309;
@@ -29,6 +31,16 @@
 
   /* 밝은 배경 위 구분선 */
   --color-line: #e7e1d6;
+
+  /* 카드 공통 (경력·그 외 프로젝트) */
+  /* 본문: 흐린 회색 대신 읽기 편한 차콜 */
+  --color-body: #3a3733;
+  /* 메타 배지 (기여도·참여 인원·진행중): 웜 크림 배경 + 다크 브라운 글자 */
+  --color-badge: #fbf0dc;
+  --color-badge-fg: #8a4b12;
+  /* 기술 칩: 아주 옅은 웜 베이지 */
+  --color-chip: #f4efe6;
+  --color-chip-fg: #5c554b;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
 
@@ -45,20 +57,29 @@ body {
   word-break: keep-all;
 }
 
-/* 상단 고정 네비게이션에 섹션 제목이 가려지지 않도록 */
+/*
+  헤더 링크로 이동했을 때 섹션 위에 남길 여백 — 떠 있는 헤더 아래로 섹션 라벨이 여유 있게 보이도록.
+  (Nav의 scrollToSection도 이 값을 읽어서 씀)
+*/
 section {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 2.5rem;
+}
+@media (min-width: 640px) {
+  section {
+    scroll-margin-top: 3.5rem;
+  }
 }
 
 /* ───────── 스크롤 효과 ───────── */
 
 /* 화면에 들어올 때 아래에서 떠오르며 나타남 (Reveal 컴포넌트) */
+/* 짧은 거리·짧은 시간으로 가볍게: 늦게 떠서 흐릿한 구간이 길게 남지 않도록 */
 .reveal {
   opacity: 0;
-  transform: translateY(36px);
+  transform: translateY(18px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-in {
