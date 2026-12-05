@@ -49,16 +49,19 @@ function ArrowIcon() {
   );
 }
 
-/** 링크 버튼: 글자·주소는 profile.ts의 links에서. github.com 주소면 GitHub 아이콘 */
+/** 링크 버튼: 글자·주소는 profile.ts의 links에서. github.com 주소면 GitHub 아이콘(진한 버튼), 아니면 ↗(앰버 버튼) */
 function LinkButton({ link, primary }: { link: ProjectLink; primary: boolean }) {
   const isGitHub = link.href.includes("github.com");
   return (
     <ExternalLink
       href={link.href}
       className={`group inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-        primary
-          ? "bg-panel-dark text-on-dark hover:bg-dark"
-          : "text-panel-dark ring-1 ring-line hover:bg-soft hover:ring-accent/40"
+        !primary
+          ? "text-panel-dark ring-1 ring-line hover:bg-soft hover:ring-accent/40"
+          : isGitHub
+            ? "bg-panel-dark text-on-dark hover:bg-dark"
+            : // 바깥 사이트(데모·홍보 글 등)는 앰버로 강조
+              "bg-accent text-white hover:bg-[#92400e]"
       }`}
     >
       {isGitHub && <GitHubIcon />}
@@ -77,60 +80,71 @@ export default function Projects() {
     <Panel id="projects" tone="soft">
       <SectionTitle eyebrow="Projects">그 외 프로젝트</SectionTitle>
       <div className="grid gap-5 sm:grid-cols-2">
-        {projects.map((p, i) => (
-          <Reveal
-            as="article"
-            key={p.title}
-            delay={(i % 2) * 120}
-            className="flex flex-col rounded-3xl bg-white p-7 ring-1 ring-line"
-          >
-            {/* 카드 폭이 좁아서 기간·진행중 배지는 제목 위에 작게 */}
-            {(p.period || p.ongoing) && (
-              <div className="mb-2 flex flex-wrap items-center gap-2">
-                {p.ongoing && <OngoingBadge />}
-                {p.period && (
-                  <p className="text-sm font-medium text-muted tabular-nums">
-                    {formatPeriod(p.period, p.ongoing)}
-                  </p>
-                )}
-              </div>
-            )}
-            <h3 className="text-xl font-bold">{p.title}</h3>
-            {/* 설명: 문자열이면 문단, 배열이면 경력 카드와 같은 점 목록 */}
-            {Array.isArray(p.description) ? (
-              <ul className="mt-3 space-y-1.5 text-muted">
-                {p.description.map((d, i) => (
-                  <li key={i} className="flex gap-2.5 leading-relaxed">
-                    <span aria-hidden className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent" />
-                    <span>{d}</span>
+        {projects.map((p, i) => {
+          // GitHub 말고 바깥 사이트 링크가 있으면 카드 테두리도 앰버로
+          const hasSite = p.links?.some((l) => !l.href.includes("github.com"));
+          return (
+            <Reveal
+              as="article"
+              key={p.title}
+              delay={(i % 2) * 80}
+              className={`flex flex-col rounded-3xl bg-white p-7 ring-1 ${
+                hasSite
+                  ? "shadow-[0_14px_40px_-22px_rgb(180_83_9/0.5)] ring-accent/30"
+                  : "ring-line"
+              }`}
+            >
+              {/* 카드 폭이 좁아서 기간·진행중 배지는 제목 위에 작게 */}
+              {(p.period || p.ongoing) && (
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  {p.ongoing && <OngoingBadge />}
+                  {p.period && (
+                    <p className="text-sm font-medium text-muted tabular-nums">
+                      {formatPeriod(p.period, p.ongoing)}
+                    </p>
+                  )}
+                </div>
+              )}
+              <h3 className="text-xl font-bold">{p.title}</h3>
+              {/* 설명: 문자열이면 문단, 배열이면 경력 카드와 같은 점 목록 */}
+              {Array.isArray(p.description) ? (
+                <ul className="mt-3 space-y-1.5 text-muted">
+                  {p.description.map((d, i) => (
+                    <li key={i} className="flex gap-2.5 leading-relaxed">
+                      <span
+                        aria-hidden
+                        className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent"
+                      />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
+              )}
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {p.stack.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-full bg-soft px-3 py-1 text-xs font-semibold text-panel-dark"
+                  >
+                    {s}
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
-            )}
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-full bg-soft px-3 py-1 text-xs font-semibold text-panel-dark"
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
-            {/* 링크 버튼: 카드 맨 아래에 붙음 (mt-auto), 첫 번째만 진한 버튼 */}
-            {p.links && p.links.length > 0 && (
-              <ul className="mt-auto flex flex-wrap gap-2 pt-6">
-                {p.links.map((l, i) => (
-                  <li key={`${i}-${l.href}`}>
-                    <LinkButton link={l} primary={i === 0} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Reveal>
-        ))}
+              {/* 링크 버튼: 카드 맨 아래에 붙음 (mt-auto), 첫 번째만 진한 버튼 */}
+              {p.links && p.links.length > 0 && (
+                <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                  {p.links.map((l, i) => (
+                    <li key={`${i}-${l.href}`}>
+                      <LinkButton link={l} primary={i === 0} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Reveal>
+          );
+        })}
       </div>
     </Panel>
   );

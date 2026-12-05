@@ -5,8 +5,10 @@ import type { CSSProperties } from "react";
 
   입체감 만드는 법 (3D 라이브러리 없이 CSS만)
   ─ 뒤 글자(depth): 같은 글자를 진한 색으로 그리고 text-shadow를 1px씩 n번 겹쳐 "두께"를 만듦
-  ─ 앞 글자(face): 그 위에 그라디언트로 칠한 같은 글자를 정확히 겹쳐 올림
-  ─ 바닥 그림자: 마지막에 흐린 그림자를 하나 더 깔아 공중에 떠 있는 느낌
+                    (안쪽으로 갈수록 어둡게 + 왼쪽 위 가장자리에 얇은 하이라이트)
+  ─ 앞 글자(face): 그 위에 3단 그라디언트로 칠한 같은 글자를 정확히 겹쳐 올림
+  ─ 광택(gloss): 맨 위에 윗부분 광택·아래 그늘·옅은 결을 글자 모양으로 한 겹 더
+  ─ 바닥 그림자: 흐린 그림자 + 따뜻한 빛을 깔아 공중에 떠 있는 느낌
 
   움직임 (3겹으로 나눠서 서로 안 부딪히게)
   ─ 바깥: 마우스 패럴랙스 (HeroBackdrop이 넣어 주는 --px, --py 값, -1 ~ 1)
@@ -82,12 +84,39 @@ const GLYPHS: Glyph[] = [
   },
 ];
 
-/** 1px씩 겹친 두께 + 바닥 그림자 */
+/**
+ * 두께 + 모서리 하이라이트 + 바닥 그림자
+ *  ─ 1px씩 겹친 두께: 안쪽으로 갈수록 점점 어둡게(color-mix) → 납작한 단색 덩어리 대신 깊이감
+ *  ─ 왼쪽 위 -1px 밝은 테두리: 앞면 가장자리가 살짝 깎인(베벨) 것처럼 빛을 받음
+ *  ─ 바닥 그림자 2겹: 가까운 진한 그림자 + 넓게 퍼지는 따뜻한 빛
+ */
 const extrude = (color: string, depth: number) =>
   [
-    ...Array.from({ length: depth }, (_, i) => `${i + 1}px ${i + 1}px 0 ${color}`),
-    `${depth}px ${depth + 18}px 28px rgb(0 0 0 / 0.5)`,
+    `-1px -1px 0 rgb(255 255 255 / 0.22)`,
+    ...Array.from(
+      { length: depth },
+      (_, i) =>
+        `${i + 1}px ${i + 1}px 0 color-mix(in oklab, ${color}, black ${Math.round(((i + 1) / depth) * 45)}%)`,
+    ),
+    `${depth}px ${depth + 20}px 30px rgb(0 0 0 / 0.55)`,
+    `0 0 48px rgb(245 158 11 / 0.16)`,
   ].join(", ");
+
+/** 앞면: 밝은 쪽 → 가운데 → 어두운 쪽 3단 그라디언트 (빛이 왼쪽 위에서 오는 느낌) */
+const faceGradient = ([light, dark]: [string, string]) =>
+  `linear-gradient(160deg, ${light} 0%, color-mix(in oklab, ${light}, ${dark} 55%) 48%, ${dark} 100%)`;
+
+/**
+ * 앞면 위에 겹치는 광택·질감 (글자 모양으로 잘림)
+ *  ─ 위쪽 광택: 윗부분만 하얗게 번쩍
+ *  ─ 아래쪽 그늘: 아래로 갈수록 살짝 어둡게
+ *  ─ 아주 옅은 사선 결: 플라스틱/금속 같은 질감
+ */
+const GLOSS = [
+  "linear-gradient(172deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.14) 30%, transparent 44%)",
+  "linear-gradient(to bottom, transparent 58%, rgb(0 0 0 / 0.16))",
+  "repeating-linear-gradient(115deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 4px)",
+].join(", ");
 
 export default function FloatingGlyphs() {
   return (
@@ -116,7 +145,14 @@ export default function FloatingGlyphs() {
               {/* 앞면 */}
               <span
                 className="absolute inset-0 bg-clip-text text-transparent"
-                style={{ backgroundImage: `linear-gradient(160deg, ${g.face[0]}, ${g.face[1]})` }}
+                style={{ backgroundImage: faceGradient(g.face) }}
+              >
+                {g.text}
+              </span>
+              {/* 광택·질감 */}
+              <span
+                className="absolute inset-0 bg-clip-text text-transparent"
+                style={{ backgroundImage: GLOSS }}
               >
                 {g.text}
               </span>

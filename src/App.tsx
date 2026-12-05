@@ -19,7 +19,10 @@ export default function App() {
         <Projects />
         <Contact />
       </main>
-      <footer className="relative -mt-(--radius-panel) rounded-t-(--radius-panel) bg-footer text-on-dark-muted">
+      <footer
+        data-tone="dark"
+        className="relative -mt-(--radius-panel) rounded-t-(--radius-panel) bg-footer text-on-dark-muted"
+      >
         <div className="mx-auto max-w-5xl px-6 py-10 text-sm sm:px-10">
           © {new Date().getFullYear()} {profile.name}
         </div>
