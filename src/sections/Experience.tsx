@@ -1,11 +1,11 @@
-import { useId, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { profile, type Experience as ExperienceItem, type Work } from "../data/profile";
 import Panel from "../components/Panel";
 import Reveal from "../components/Reveal";
 import SectionTitle from "../components/SectionTitle";
 import ExternalLink from "../components/ExternalLink";
 
-/** 회사마다 처음에 보여 줄 프로젝트 수 (대표·링크 있는 프로젝트는 이 수와 관계없이 항상 보임) */
+/** 회사마다 처음에 보여 줄 프로젝트 수 (최신순으로 앞에서부터) */
 const VISIBLE_PER_COMPANY = 3;
 
 /** 바깥으로 나가는 화살표 ↗ — 마우스를 올리면 오른쪽 위로 살짝 튀어나감 (group-hover) */
@@ -44,49 +44,45 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+/** 기간 문자열의 시작 연월 → 정렬용 숫자 (예: "2023.02 - 2023.05" → 202302) */
+function startOf(period?: string) {
+  const m = period?.match(/(\d{4})\.(\d{1,2})/);
+  return m ? Number(m[1]) * 100 + Number(m[2]) : 0;
+}
+
+/** 제목 아래 메타 칩 (기여도·참여 인원) — 기술 칩과 구분되도록 각진 모양 + 진한 글자 */
+function MetaChip({ label, value }: { label: string; value: string }) {
+  return (
+    <li className="inline-flex items-center gap-1.5 rounded-md bg-fg/[0.045] px-2 py-1 text-xs leading-none ring-1 ring-fg/10">
+      <span className="text-muted">{label}</span>
+      <span className="font-bold text-fg tabular-nums">{value}</span>
+    </li>
+  );
+}
+
 /**
- * 맡은 프로젝트 카드
- *  ─ 항상 보임: 대표 표시 · 프로젝트명 · 기간 · 인원/기여도 · 핵심 성과 칩 · 링크 버튼 · 사용 기술
- *  ─ "상세 보기"를 누르면: 자세한 설명 목록
+ * 맡은 프로젝트 카드 — 접지 않고 바로 읽히게
+ *  ─ 제목(왼쪽) · 기간(오른쪽 위)
+ *  ─ 메타 칩: 기여도 · 참여 인원
+ *  ─ 한 줄 개요 → 굵은 키워드 + 짧은 설명 목록
+ *  ─ 아래: 사용 기술 칩 · 링크 버튼
  * 링크가 있는 카드는 앰버 테두리 + 링크 버튼으로 눈에 띄게.
  */
 function WorkCard({ work }: { work: Work }) {
-  const {
-    name,
-    period,
-    description,
-    stack,
-    link,
-    linkLabel,
-    highlights,
-    contribution,
-    members,
-    featured,
-  } = work;
-  const [open, setOpen] = useState(false);
-  const detailId = useId();
-  const details = Array.isArray(description) ? description : description ? [description] : [];
-  const meta = [members && `${members}인 참여`, contribution && `기여도 ${contribution}`].filter(
-    Boolean,
-  );
+  const { name, period, overview, points, stack, link, linkLabel, contribution, members } = work;
 
   return (
     <Reveal
       as="article"
-      className={`rounded-2xl p-5 transition-shadow sm:p-6 ${
+      className={`rounded-2xl p-5 transition-shadow sm:p-7 ${
         link
           ? "bg-white shadow-[0_10px_30px_-18px_rgb(180_83_9/0.45)] ring-1 ring-accent/30"
           : "bg-soft/60"
       }`}
     >
-      {/* 넓은 화면: 프로젝트명 왼쪽 · 기간 오른쪽 / 좁은 화면: 기간이 프로젝트명 아래로 */}
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        <h4 className="font-bold">
-          {featured && (
-            <span className="mr-2 inline-block -translate-y-px rounded-md bg-fg px-1.5 py-0.5 align-middle text-[11px] leading-none font-bold text-white">
-              대표
-            </span>
-          )}
+      {/* 넓은 화면: 프로젝트명 왼쪽 · 기간 오른쪽 위 / 좁은 화면: 기간이 프로젝트명 위로 */}
+      <div className="flex flex-col-reverse gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <h4 className="text-[17px] leading-snug font-bold">
           {link ? (
             <ExternalLink
               href={link}
@@ -99,98 +95,61 @@ function WorkCard({ work }: { work: Work }) {
             name
           )}
         </h4>
-        <p className="shrink-0 text-sm text-muted tabular-nums">
-          {period}
-          {meta.length > 0 && (
-            <span className="text-muted/80">
-              {period ? " · " : ""}
-              {meta.join(" · ")}
-            </span>
-          )}
-        </p>
+        {period && (
+          <p className="shrink-0 text-sm font-medium text-muted tabular-nums sm:pt-0.5">{period}</p>
+        )}
       </div>
 
-      {/* 핵심 성과·키워드 */}
-      {highlights && highlights.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="핵심 성과">
-          {highlights.map((h) => (
-            <li
-              key={h}
-              className="rounded-lg bg-accent/[0.08] px-2.5 py-1 text-sm font-semibold text-accent"
-            >
-              {h}
-            </li>
-          ))}
+      {/* 기여도 · 참여 인원 */}
+      {(contribution || members) && (
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="참여 정보">
+          {contribution && <MetaChip label="기여도" value={contribution} />}
+          {members && <MetaChip label="참여" value={`${members}명`} />}
         </ul>
       )}
 
-      {/* 자세한 설명: 접었다 폈다 (높이 애니메이션은 grid 0fr ↔ 1fr) */}
-      {details.length > 0 && (
-        <div
-          id={detailId}
-          className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
-            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-          }`}
-        >
-          <div className="overflow-hidden" inert={!open}>
-            <ul className="space-y-1.5 pt-4 text-muted">
-              {details.map((d, i) => (
-                // 같은 문장이 두 번 나와도 되도록 순번을 key로
-                <li key={i} className="flex gap-2.5 leading-relaxed">
-                  {/* 첫 줄 가운데에 맞춘 둥근 점 */}
-                  <span
-                    aria-hidden
-                    className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent"
-                  />
-                  <span>{d}</span>
+      {/* 한 줄 개요 */}
+      {overview && <p className="mt-4 leading-relaxed font-medium text-fg">{overview}</p>}
+
+      {/* 핵심 업무·성과: 굵은 키워드 + 설명 (넓은 화면은 2단) */}
+      {points && points.length > 0 && (
+        <dl className="mt-3 space-y-3 text-[15px] sm:space-y-2">
+          {points.map((pt, i) => (
+            // 키워드가 겹쳐도 되도록 순번을 key로
+            <div key={i} className="leading-relaxed sm:grid sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+              <dt className="font-semibold text-fg">{pt.label}</dt>
+              <dd className="text-fg/70">{pt.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {/* 사용 기술(왼쪽) · 링크 버튼(오른쪽) — 좁은 화면에선 버튼이 아랫줄로 */}
+      {((stack && stack.length > 0) || link) && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line/80 pt-4">
+          {stack && stack.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5" aria-label="사용 기술">
+              {stack.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-muted ring-1 ring-line"
+                >
+                  {s}
                 </li>
               ))}
             </ul>
-          </div>
+          )}
+          {link && (
+            <ExternalLink
+              href={link}
+              className="group inline-flex min-h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-[#92400e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {linkLabel ?? "관련 링크"}
+              <ArrowIcon />
+            </ExternalLink>
+          )}
         </div>
       )}
-
-      {/* 사용 기술(왼쪽) · 링크/상세 버튼(오른쪽) — 좁은 화면에선 버튼이 아랫줄로 */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        {stack && stack.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5" aria-label="사용 기술">
-            {stack.map((s) => (
-              <li
-                key={s}
-                className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-muted ring-1 ring-line"
-              >
-                {s}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {(details.length > 0 || link) && (
-          <div className="flex flex-wrap items-center gap-1">
-            {link && (
-              <ExternalLink
-                href={link}
-                className="group inline-flex min-h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-[#92400e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {linkLabel ?? "관련 링크"}
-                <ArrowIcon />
-              </ExternalLink>
-            )}
-            {details.length > 0 && (
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={detailId}
-                onClick={() => setOpen((v) => !v)}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted transition-colors hover:bg-fg/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {open ? "접기" : "상세 보기"}
-                <Chevron open={open} />
-              </button>
-            )}
-          </div>
-        )}
-      </div>
     </Reveal>
   );
 }
@@ -198,11 +157,12 @@ function WorkCard({ work }: { work: Work }) {
 /** 회사 하나: 로고(회사명) → 기간 · 역할 → 요약 → 프로젝트 카드들 (많으면 더 보기) */
 function Company({ e }: { e: ExperienceItem }) {
   const [expanded, setExpanded] = useState(false);
-  const works = e.works ?? [];
-  // 처음에 보여 줄 것: 앞에서부터 VISIBLE_PER_COMPANY개 + 대표 프로젝트 + 링크 있는 프로젝트
-  const pinned = (w: Work, i: number) => i < VISIBLE_PER_COMPANY || !!w.featured || !!w.link;
-  const shown = (w: Work, i: number) => expanded || pinned(w, i);
-  const hiddenCount = works.filter((w, i) => !pinned(w, i)).length;
+  // 회사 안에서는 최신순 (시작 연월 기준, 같으면 적은 순서 그대로)
+  const works = [...(e.works ?? [])].sort((a, b) => startOf(b.period) - startOf(a.period));
+  // 하나만 숨겨지는 경우엔 접지 않고 다 보여 줌
+  const limit = works.length > VISIBLE_PER_COMPANY + 1 ? VISIBLE_PER_COMPANY : works.length;
+  const shown = (i: number) => expanded || i < limit;
+  const hiddenCount = works.length - limit;
 
   return (
     <li className="relative">
@@ -240,9 +200,9 @@ function Company({ e }: { e: ExperienceItem }) {
       {/* 맡은 프로젝트 */}
       {works.length > 0 && (
         <>
-          <div className="mt-6 space-y-3">
+          <div className="mt-6 space-y-4">
             {works.map((w, i) =>
-              shown(w, i) ? (
+              shown(i) ? (
                 // 프로젝트명이 겹쳐도 되도록 순번을 같이 씀
                 <WorkCard key={`${i}-${w.name}`} work={w} />
               ) : null,

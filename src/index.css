@@ -22,6 +22,8 @@
   --color-muted: #6b6862;
   --color-on-dark: #ffffff;
   --color-on-dark-muted: #b4b0a8;
+  /* 어두운 배경 위 긴 본문 (muted보다 밝아 오래 읽어도 편함) */
+  --color-on-dark-body: #d9d6d0;
 
   /* 포인트 색 (밝은 배경용 / 어두운 배경용) */
   --color-accent: #b45309;
@@ -45,9 +47,17 @@ body {
   word-break: keep-all;
 }
 
-/* 상단 고정 네비게이션에 섹션 제목이 가려지지 않도록 */
+/*
+  헤더 링크로 이동했을 때 섹션 위에 남길 여백 — 떠 있는 헤더 아래로 섹션 라벨이 여유 있게 보이도록.
+  (Nav의 scrollToSection도 이 값을 읽어서 씀)
+*/
 section {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 2.5rem;
+}
+@media (min-width: 640px) {
+  section {
+    scroll-margin-top: 3.5rem;
+  }
 }
 
 /* ───────── 스크롤 효과 ───────── */

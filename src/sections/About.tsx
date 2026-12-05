@@ -4,7 +4,7 @@ import Reveal from "../components/Reveal";
 import SectionTitle from "../components/SectionTitle";
 
 export default function About() {
-  const { lead, keywords, points, closing } = profile.about;
+  const { lead, points } = profile.about;
   return (
     <Panel id="about" tone="dark">
       <SectionTitle eyebrow="About" dark>
@@ -13,39 +13,32 @@ export default function About() {
       {/* 모바일: 사진 → 글 (세로), 데스크톱: 글 | 사진 (사진은 스크롤해도 옆에 붙어 있음) */}
       <div className="flex flex-col-reverse gap-12 md:flex-row md:items-start md:gap-14">
         <div className="max-w-3xl flex-1">
-          {/* 첫 문장 크게 */}
+          {/* 첫 문장 크게 → 짧은 앰버 선으로 아래 항목들과 이어 줌 */}
           <Reveal
             as="p"
             className="text-xl leading-relaxed font-semibold text-on-dark sm:text-2xl sm:leading-snug"
           >
             {lead}
           </Reveal>
+          <span aria-hidden className="mt-8 block h-0.5 w-10 rounded-full bg-accent-light/70" />
 
-          {/* 핵심 키워드 */}
-          <Reveal as="ul" className="mt-6 flex flex-wrap gap-2" aria-label="핵심 키워드">
-            {keywords.map((k) => (
-              <li
-                key={k}
-                className="rounded-full bg-accent-light/10 px-3.5 py-1.5 text-sm font-semibold text-accent-light ring-1 ring-accent-light/25"
+          {/* 소제목(왼쪽) + 본문(오른쪽) — 번호로 리듬을 줌 */}
+          <dl className="mt-4">
+            {points.map((pt, i) => (
+              <Reveal
+                key={pt.title}
+                className="border-b border-line-dark/70 py-7 last:border-b-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-8"
               >
-                {k}
-              </li>
-            ))}
-          </Reveal>
-
-          {/* 제목 + 짧은 본문 */}
-          <dl className="mt-10 divide-y divide-line-dark border-y border-line-dark">
-            {points.map((pt) => (
-              <Reveal key={pt.title} className="py-5 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-6">
-                <dt className="font-bold text-on-dark">{pt.title}</dt>
-                <dd className="mt-2 leading-relaxed text-on-dark-muted sm:mt-0">{pt.body}</dd>
+                <dt className="flex items-baseline gap-2.5 font-bold text-on-dark sm:flex-col sm:gap-1.5">
+                  <span className="font-mono text-xs font-medium tracking-wider text-accent-light/80 tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="leading-snug">{pt.title}</span>
+                </dt>
+                <dd className="mt-3 leading-[1.75] text-on-dark-body sm:mt-0">{pt.body}</dd>
               </Reveal>
             ))}
           </dl>
-
-          <Reveal as="p" className="mt-6 font-semibold text-on-dark">
-            {closing}
-          </Reveal>
         </div>
         <Reveal className="w-full max-w-60 self-center md:sticky md:top-28 md:w-64 md:max-w-none md:shrink-0 md:self-start">
           <Photo />
