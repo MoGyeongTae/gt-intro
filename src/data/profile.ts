@@ -6,6 +6,8 @@ export type Work = {
   name: string;
   /** 프로젝트 기간 (예: "2023.02 - 2023.08", 진행 중이면 "2024.01 - 현재") */
   period?: string;
+  /** 프로젝트 한마디 (선택) — 배지와 설명 사이에 앰버 세로선과 함께 보여줌. 줄바꿈은 \n. 비우면 안 보임 */
+  note?: string;
   /** 설명 — 한 줄씩 점 목록으로 보여줌 (참여 인원·기여도는 아래 필드로, 여기엔 적지 않음) */
   description?: string[];
   /** 사용한 기술 — 기술 섹션처럼 태그로 보여줌 */
@@ -41,6 +43,8 @@ export type Project = {
   period?: string;
   /** 진행 중인 프로젝트면 true → 카드에 "진행중" 배지가 붙어요 (순서는 여기 적은 순서 그대로) */
   ongoing?: boolean;
+  /** 프로젝트 한마디 (선택) — 설명 위에 앰버 세로선과 함께 보여줌. 줄바꿈은 \n. 비우면 안 보임 */
+  note?: string;
   /** 한 문장이면 문자열, 여러 줄이면 배열 (배열은 점 목록으로 표시) */
   description: string | string[];
   stack: string[];

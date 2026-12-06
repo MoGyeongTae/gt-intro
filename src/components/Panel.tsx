@@ -78,7 +78,7 @@ export default function Panel({
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    // 다른 패널(예: 경력 더 보기)의 높이가 바뀌어도 다시 계산
+    // 다른 패널의 높이가 바뀌어도 다시 계산
     if (el.parentElement) ro.observe(el.parentElement);
     window.addEventListener("resize", update);
     return () => {
