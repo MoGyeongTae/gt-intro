@@ -46,6 +46,21 @@ export function Badge({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * 프로젝트 한마디 — 배지와 점 목록 사이에 들어가는 짧은 글.
+ * 박스 없이 왼쪽에 얇은 앰버 세로선만 두고, 데이터의 줄바꿈(\n)은 그대로 보여 줌.
+ * 값이 없거나 공백뿐이면 아무것도 그리지 않음 (여백·세로선도 없음).
+ */
+export function CardNote({ note }: { note?: string }) {
+  const text = note?.trim();
+  if (!text) return null;
+  return (
+    <p className="mt-4 border-l-2 border-accent/70 pl-3.5 text-sm leading-[1.65] font-medium whitespace-pre-line text-note">
+      {text}
+    </p>
+  );
+}
+
 /** 한 줄씩 읽히는 점 목록 — 앰버 점 + 차콜 본문 */
 export function BulletList({ items }: { items: string[] }) {
   return (

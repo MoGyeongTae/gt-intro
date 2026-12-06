@@ -9,6 +9,7 @@ import {
   Badge,
   BulletList,
   CardFooter,
+  CardNote,
   LinkButton,
   cardClass,
 } from "../components/Card";
@@ -44,11 +45,12 @@ function startOf(period?: string) {
  * 맡은 프로젝트 카드 — 그 외 프로젝트 카드와 같은 디자인 (components/Card.tsx)
  *  ─ 제목(왼쪽) · 기간(오른쪽 위)
  *  ─ 메타 배지: 기여도 · 참여 인원
+ *  ─ 프로젝트 한마디 (note, 있을 때만)
  *  ─ 한 줄씩 점 목록 설명
  *  ─ 구분선 아래: 사용 기술 칩 · 링크 버튼
  */
 function WorkCard({ work }: { work: Work }) {
-  const { name, period, description, stack, link, linkLabel, contribution, members } = work;
+  const { name, period, note, description, stack, link, linkLabel, contribution, members } = work;
 
   return (
     <Reveal as="article" className={cardClass}>
@@ -87,6 +89,9 @@ function WorkCard({ work }: { work: Work }) {
           )}
         </ul>
       )}
+
+      {/* 프로젝트 한마디: 값이 있을 때만 */}
+      <CardNote note={note} />
 
       {/* 설명: 한 줄씩 점 목록 */}
       {description && description.length > 0 && (
