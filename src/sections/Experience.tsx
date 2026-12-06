@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { profile, type Experience as ExperienceItem, type Work } from "../data/profile";
 import Panel from "../components/Panel";
 import Reveal from "../components/Reveal";
@@ -13,27 +13,6 @@ import {
   LinkButton,
   cardClass,
 } from "../components/Card";
-
-/** 회사마다 처음에 보여 줄 프로젝트 수 (최신순으로 앞에서부터) */
-const VISIBLE_PER_COMPANY = 3;
-
-/** 아래로 열리는 화살표 ⌄ (열리면 위로 뒤집힘) */
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
-    >
-      <path d="m4 6 4 4 4-4" />
-    </svg>
-  );
-}
 
 /** 기간 문자열의 시작 연월 → 정렬용 숫자 (예: "2023.02 - 2023.05" → 202302) */
 function startOf(period?: string) {
@@ -107,15 +86,10 @@ function WorkCard({ work }: { work: Work }) {
   );
 }
 
-/** 회사 하나: 로고(회사명) → 기간 · 역할 → 요약 → 프로젝트 카드들 (많으면 더 보기) */
+/** 회사 하나: 로고(회사명) → 기간 · 역할 → 요약 → 프로젝트 카드들 (최신순으로 전부) */
 function Company({ e }: { e: ExperienceItem }) {
-  const [expanded, setExpanded] = useState(false);
   // 회사 안에서는 최신순 (시작 연월 기준, 같으면 적은 순서 그대로)
   const works = [...(e.works ?? [])].sort((a, b) => startOf(b.period) - startOf(a.period));
-  // 하나만 숨겨지는 경우엔 접지 않고 다 보여 줌
-  const limit = works.length > VISIBLE_PER_COMPANY + 1 ? VISIBLE_PER_COMPANY : works.length;
-  const shown = (i: number) => expanded || i < limit;
-  const hiddenCount = works.length - limit;
 
   return (
     <li className="relative">
@@ -152,29 +126,12 @@ function Company({ e }: { e: ExperienceItem }) {
 
       {/* 맡은 프로젝트 */}
       {works.length > 0 && (
-        <>
-          <div className="mt-6 space-y-4">
-            {works.map((w, i) =>
-              shown(i) ? (
-                // 프로젝트명이 겹쳐도 되도록 순번을 같이 씀
-                <WorkCard key={`${i}-${w.name}`} work={w} />
-              ) : null,
-            )}
-          </div>
-          {hiddenCount > 0 && (
-            <button
-              type="button"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((v) => !v)}
-              className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-line text-sm font-semibold text-muted transition-colors hover:border-accent/40 hover:bg-soft/60 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {expanded
-                ? `${e.company} 프로젝트 접기`
-                : `${e.company} 프로젝트 ${hiddenCount}개 더 보기`}
-              <Chevron open={expanded} />
-            </button>
-          )}
-        </>
+        <div className="mt-6 space-y-4">
+          {works.map((w, i) => (
+            // 프로젝트명이 겹쳐도 되도록 순번을 같이 씀
+            <WorkCard key={`${i}-${w.name}`} work={w} />
+          ))}
+        </div>
       )}
     </li>
   );
