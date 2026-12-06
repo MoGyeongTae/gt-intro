@@ -80,7 +80,8 @@ export const profile = {
       "친구를 따라 들어간 특성화 고등학교에서 얼떨결에 개발을 시작했지만, 프론트 개발이 적성에 맞고 재미있어 열심히 파고들었습니다. 고등학교 2학년부터 개발자로서 좋은 경험을 하며 커리어를 쌓아 왔습니다.",
       "React/Next.js 기반으로 정부과제, 웹 에디터, 커머스 등 다양한 서비스를 개발했고, 기획 등 다른 역할까지 겸하며 서비스를 런칭한 경험이 다수 있습니다. 팀원마다 각기 다른 경험이 있기에, 협업하며 경험을 나누고 함께 성장하는 것을 좋아합니다.",
       "또한 디테일을 중요시합니다. 같은 방향성의 결과물이어도 디테일의 차이가 유저의 경험과 선호를 이끌어 낸다고 생각합니다. 기능 하나하나를 만드는 것도 중요하지만, 결국 그 기능들을 완성도 있게 만드는 것은 디테일입니다.",
-      "현재는 Claude와 Cursor를 주로 사용해 여러 개인 프로젝트에 적용하고 있습니다. 기획·모바일·서버 등 직군의 경계가 흐려지면서, 개발자에게는 도메인 지식을 바탕으로 프로덕트를 성장시키는 역할이 더 중요해졌다고 생각합니다. 첫 회사인 셈웨어 때부터 기획·디자인·개발을 모두 맡아 온 경험이 이 흐름에서 강점이 될 것이라 믿으며, 빠르게 변해 온 프론트엔드 트렌드에 적응해 왔던 것처럼 지금의 변화에도 맞춰 나아갈 자신이 있습니다.",
+      "현재는 Claude와 Gemini를 여러 개인 프로젝트에 적용하고 있습니다. Orca를 사용하여 두 모델을 다루고 있으며 Claude를 메인 코딩, Gemini는 코드 리뷰 등의 사항을 담당하고 있습니다.",
+      "기획·모바일·서버 등 직군의 경계가 흐려지면서, 개발자에게는 도메인 지식을 바탕으로 프로덕트를 성장시키는 역할이 더 중요해졌다고 생각합니다. 첫 회사인 셈웨어 때부터 기획·디자인·개발을 모두 맡아 온 경험이 이 흐름에서 강점이 될 것이라 믿으며, 빠르게 변해 온 프론트엔드 트렌드에 적응해 왔던 것처럼 지금의 변화에도 맞춰 나아갈 자신이 있습니다.",
     ],
   },
   experience: [
@@ -104,7 +105,14 @@ export const profile = {
             "리브랜딩 과정에서 디자이너분과 논의한 디자인 시스템도 Storybook을 사용하여 보이도록 하였음",
             "결제는 기존 커머스와 같이 토스, 네이버, 카카오페이를 중심으로 개발, 쿠폰 정책등도 완전히 이관",
           ],
-          stack: ["Next.js", "React-Query", "Zustand", "Storybook", "Tailwind CSS", "Vite"],
+          stack: [
+            "Next.js",
+            "React-Query",
+            "Zustand",
+            "Storybook",
+            "Tailwind CSS",
+            "Vite",
+          ],
         },
         {
           name: "슬립큐브 체험관 예약 페이지 및 홍보 랜딩 페이지",
@@ -143,7 +151,14 @@ export const profile = {
             "프로젝트 시작 2주차 급하게 투자자를 위한 화면이 필요하여 빠르게 개발 후 대응을 완료하였고 이어 디자인 리뉴얼도 일정내로 확실히 진행하였음",
             "Chart.js 레포지토리의 Discuss를 이용하여 웹뷰 페이지에서 사용할 차트의 구현에 대해서 많은 참고자료를 얻어 개발 진행",
           ],
-          stack: ["React", "React-Query", "Zustand", "Chart.js", "Styled-Components", "Vite"],
+          stack: [
+            "React",
+            "React-Query",
+            "Zustand",
+            "Chart.js",
+            "Styled-Components",
+            "Vite",
+          ],
           link: "https://3boon1.com/product/%EC%8A%AC%EB%A6%BD%ED%81%90%EB%B8%8C-%ED%8D%BC%EC%8A%A4%EB%84%90-%EC%88%98%EB%A9%B4%EC%98%A8%EB%8F%84-%EC%BC%80%EC%96%B4-%EC%8B%9C%EC%8A%A4%ED%85%9C/92/category/70/display/1/",
         },
       ],
@@ -154,7 +169,8 @@ export const profile = {
       logoHeight: 30,
       role: "프론트엔드 개발",
       period: "2021.09 - 2022.12",
-      summary: "정육각 커머스 페이지의 초기 서비스부터 쌓인 5년간의 기술부채를 해결하고 커머스 페이지를 책임졌으며 초록마을과 M&A 이후 신규 커머스 페이지 초샵 프로젝트에서 회원과 상품 및 주문 도메인을 담당하였습니다.",
+      summary:
+        "정육각 커머스 페이지의 초기 서비스부터 쌓인 5년간의 기술부채를 해결하고 커머스 페이지를 책임졌으며 초록마을과 M&A 이후 신규 커머스 페이지 초샵 프로젝트에서 회원과 상품 및 주문 도메인을 담당하였습니다.",
       works: [
         {
           name: "초샵 프로젝트",
@@ -169,7 +185,15 @@ export const profile = {
             "각 페이지를 개발하기 전 디자이너 분들과 페이지 시안 및 디자인 시스템 내 컴포넌트를 의논 후 개발을 진행하였으며 Atomic Design 을 기반으로 폴더 구조를 정하여 최종적으로 페이지를 개발",
             "테스트는 Cypress를 기반으로 구성 진행",
           ],
-          stack: ["React", "Next.js", "Styled-Components", "Zustand", "React-Query", "Cypress", "Storybook"],
+          stack: [
+            "React",
+            "Next.js",
+            "Styled-Components",
+            "Zustand",
+            "React-Query",
+            "Cypress",
+            "Storybook",
+          ],
         },
         {
           name: "커머스 페이지 Vue3 마이그레이션 및 서비스 개발",
@@ -193,7 +217,8 @@ export const profile = {
       logoHeight: 24,
       role: "프론트엔드 개발",
       period: "2018.06 - 2021.09",
-      summary: "정부과제와 각종 플랫폼 및 웹 에디터 프로젝트를 다수 담당하여 개발하였습니다.",
+      summary:
+        "정부과제와 각종 플랫폼 및 웹 에디터 프로젝트를 다수 담당하여 개발하였습니다.",
       works: [
         {
           name: "수학 PPT 워크북 프로젝트",
@@ -306,47 +331,87 @@ export const profile = {
     {
       title: "[외주] Authlabs 설문 작성 및 만족도 데이터 관리 페이지",
       period: "2024.05",
-      description: ["Authlabs(오스랩스) 외주 프로젝트", "Authlabs가 진행하던 외주 프로젝트에 참여하였음", "기능 중 설문조사 템플릿 관리, 설문조사 UI, 설문조사 데이터 엑셀 다운&업로드 구현 등을 담당",],
+      description: [
+        "Authlabs(오스랩스) 외주 프로젝트",
+        "Authlabs가 진행하던 외주 프로젝트에 참여하였음",
+        "기능 중 설문조사 템플릿 관리, 설문조사 UI, 설문조사 데이터 엑셀 다운&업로드 구현 등을 담당",
+      ],
       stack: ["Vue3", "Vite", "Pinia"],
     },
     {
-      title: "로스트아크 게임 경매장 알리미 및 시세 차트 페이지 ( 프로젝트명 : 로아옥션 )",
+      title:
+        "로스트아크 게임 경매장 알리미 및 시세 차트 페이지 ( 프로젝트명 : 로아옥션 )",
       period: "2025.02 - 2025.03",
-      description: ["MMORPG 게임 로스트아크의 경매장에서 아이템 및 가격을 설정해두고 해당 가격 이하의 매물이 올라오면 알 수 있도록 기획된 프로젝트", "사용에 용이하도록 인게임 경매장과 UI를 최대한 비슷하게 가져갔고 유저마다 게임사에서 발급받을 수 있는 API 키를 입력받아 경매장을 지속적으로 읽도록 하였음", "DB는 Firebase에 GCP를 통하여 배포"],
-      stack: ["React", "Vite", "Zustand", "Emotion", "Radix-UI", "Firebase", ],
-      links : [
-        { label : "당시 커뮤니티 홍보링크", href : "https://www.inven.co.kr/board/lostark/4821/104253"}
-      ]
+      description: [
+        "MMORPG 게임 로스트아크의 경매장에서 아이템 및 가격을 설정해두고 해당 가격 이하의 매물이 올라오면 알 수 있도록 기획된 프로젝트",
+        "사용에 용이하도록 인게임 경매장과 UI를 최대한 비슷하게 가져갔고 유저마다 게임사에서 발급받을 수 있는 API 키를 입력받아 경매장을 지속적으로 읽도록 하였음",
+        "DB는 Firebase에 GCP를 통하여 배포",
+      ],
+      stack: ["React", "Vite", "Zustand", "Emotion", "Radix-UI", "Firebase"],
+      links: [
+        {
+          label: "당시 커뮤니티 홍보링크",
+          href: "https://www.inven.co.kr/board/lostark/4821/104253",
+        },
+      ],
     },
     {
       title: "포스트잇 메모 앱",
       period: "2026.11",
-      ongoing:true,
-      description: ["휴대폰에서 단순한 메모기능 뿐만 아니라 위젯을 지원하여 배경화면에 포스트잇으로 메모를 붙여놓을 수 있는 앱 프로젝트", "첫 RN 프로젝트로서 앱 공부를 위해 기획 및 개발", "스타일링과 상태관리의 용이함을 위해 웹 프론트부터 쓰던 Zustand와 Tailwind CSS를 채용", "메모 데이터는 별도의 DB대신 SQLite 사용하여 관리", "갤럭시 메모앱을 참고하여 메모의 스타일링을 일부 지원"],
+      ongoing: true,
+      description: [
+        "휴대폰에서 단순한 메모기능 뿐만 아니라 위젯을 지원하여 배경화면에 포스트잇으로 메모를 붙여놓을 수 있는 앱 프로젝트",
+        "첫 RN 프로젝트로서 앱 공부를 위해 기획 및 개발",
+        "스타일링과 상태관리의 용이함을 위해 웹 프론트부터 쓰던 Zustand와 Tailwind CSS를 채용",
+        "메모 데이터는 별도의 DB대신 SQLite 사용하여 관리",
+        "갤럭시 메모앱을 참고하여 메모의 스타일링을 일부 지원",
+      ],
       stack: ["React-Native", "Expo", "Zustand", "Tailwind CSS"],
-      links : [
-        {label : "Github", href : "https://github.com/MoGyeongTae/gt-memo-app"}
-      ]
+      links: [
+        { label: "Github", href: "https://github.com/MoGyeongTae/gt-memo-app" },
+      ],
     },
     {
       title: "일정 관리 프로젝트",
       period: "2026.9",
-      ongoing:true,
-      description: ["게임을 같이하는 4명이서 서로의 일정표를 확인하고 같이 게임이 가능한 시간대를 알 수 있고 일주일 종합 일정표를 볼 수 있게 하는 프로젝트", "기획, 프론트, 백엔드 전부 담당", "react-big-calendar를 통해 일정표를 관리하고 볼 수 있게 하였음", "서버는 Express, DB는 Supabase를 사용하여 구성하였음", "일정을 Claude 등을 통해 조회 등을 할 수 있게 추후에 MCP 서버를 별도로 구현할 예정"],
-      stack: ["React", "Next.js", "Zustand", "Tailwind CSS", "React-big-calendar", "Express", "Supabase"],
-      links : [
-        {label : "Github", href : "https://github.com/MoGyeongTae/loa-schedule"},
-      ]
+      ongoing: true,
+      description: [
+        "게임을 같이하는 4명이서 서로의 일정을 확인하여 같이 게임이 가능한 시간대를 알 수 있고 일주일 종합 일정을 볼 수 있게 하는 프로젝트",
+        "기획, 프론트, 백엔드 전부 담당",
+        "react-big-calendar를 통해 일정표를 관리하고 볼 수 있게 하였음",
+        "서버는 Express, DB는 Supabase를 사용하여 구성하였음",
+        "일정을 Claude 등을 통해 조회 등을 할 수 있게 추후에 MCP 서버를 별도로 구현할 예정",
+      ],
+      stack: [
+        "React",
+        "Next.js",
+        "Zustand",
+        "Tailwind CSS",
+        "React-big-calendar",
+        "Express",
+        "Supabase",
+      ],
+      links: [
+        {
+          label: "Github",
+          href: "https://github.com/MoGyeongTae/loa-schedule",
+        },
+      ],
     },
     {
       title: "웹 리듬게임 프로젝트",
       period: "2026.10",
-      ongoing:true,
-      description: ["웹 기반 리듬게임을 만들고 싶어서 시작하는 프로젝트", "리듬게임 그래픽은 캔버스로 시작하여 Pixi로 전환하여 개발", "별도의 채보 데이터를 통해 게임을 진행할 수 있으며 게임중 채보 데이터에 있는 시간초를 참고하여 판정을 저장함", "채보 데이터는 직접 전부 만들면 좋겠지만 음악을 분석하여 기본적인 박자에 맞는 채보데이터를 만드는 프로젝트와 같이 진행 예정"],
+      ongoing: true,
+      description: [
+        "웹 기반 리듬게임을 만들고 싶어서 시작하는 프로젝트",
+        "리듬게임 그래픽은 캔버스로 시작하여 Pixi로 전환하여 개발",
+        "별도의 채보 데이터를 통해 게임을 진행할 수 있으며 게임중 채보 데이터에 있는 시간초를 참고하여 판정을 저장함",
+        "채보 데이터는 직접 전부 만들면 좋겠지만 음악을 분석하여 기본적인 박자에 맞는 채보데이터를 만드는 프로젝트와 같이 진행 예정",
+      ],
       stack: ["React", "Vite", "Pixi"],
-      links : [
-        {label : "Github", href : "https://github.com/MoGyeongTae/rhythm-gt"},
-      ]
+      links: [
+        { label: "Github", href: "https://github.com/MoGyeongTae/rhythm-gt" },
+      ],
     },
     // {
     //   title: "진행 중인 프로젝트명",
@@ -367,7 +432,7 @@ export const profile = {
     Styling: ["Styled-Components", "Emotion", "Tailwind CSS", "CSS / Sass"],
     Building: ["Vite", "Webpack", "Turborepo"],
     Collaboration: ["Figma", "Jira", "Notion", "Confluence", "Trello"],
-    "AI Tools" : ["Claude", "Cursor"],
+    "AI Tools": ["Claude", "Gemini"],
   } as Record<string, string[]>,
   contact: {
     email: "alska6416@gmail.com",
