@@ -2,7 +2,7 @@ import { profile, type Project } from "../data/profile";
 import Panel from "../components/Panel";
 import Reveal from "../components/Reveal";
 import SectionTitle from "../components/SectionTitle";
-import { Badge, BulletList, CardFooter, LinkButton, cardClass } from "../components/Card";
+import { Badge, BulletList, CardFooter, CardNote, LinkButton, cardClass } from "../components/Card";
 
 /** "진행중" 배지: 경력 카드의 기여도 배지와 같은 웜 톤 + 은은하게 퍼지는 점 */
 function OngoingBadge() {
@@ -51,6 +51,7 @@ export default function Projects() {
                 <OngoingBadge />
               </ul>
             )}
+            <CardNote note={p.note} />
             <div className="mt-4">
               {Array.isArray(p.description) ? (
                 <BulletList items={p.description} />
