@@ -59,11 +59,11 @@ export default function Hero() {
         <p className="hero-intro text-[17px] font-medium text-[#E6E2DA] sm:text-lg">{profile.tagline}</p>
         <h1
           className="hero-intro hero-title mt-5 font-extrabold text-white"
-          style={{ animationDelay: "120ms" }}
+          style={{ animationDelay: "90ms" }}
         >
           <span className="hero-name">{profile.name}</span>입니다.
         </h1>
-        <div className="hero-intro mt-10 flex justify-center" style={{ animationDelay: "240ms" }}>
+        <div className="hero-intro mt-10 flex justify-center" style={{ animationDelay: "180ms" }}>
           <a
             href="#experience-projects"
             onClick={(e) => {

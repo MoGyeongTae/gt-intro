@@ -102,13 +102,15 @@ section {
 }
 
 /* 첫 화면 진입: 글자가 차례로 떠오름 */
+/* 서브 문구 → 이름 → CTA 순서로 90ms 간격 진입 (지연은 Hero.tsx).
+   from만 정의해 끝 상태는 기본값(보임) — 애니메이션이 안 돌아도 숨지 않음 */
 .hero-intro {
-  animation: hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(12px);
   }
 }
 
@@ -175,6 +177,67 @@ section {
   }
 }
 
+/* ───────── 히어로 모션: 마우스 없이 스스로, 느리고 은은하게 ───────── */
+
+/* SVG 요소를 궤도 중심(600, 740 — viewBox 좌표) 기준으로 회전 */
+.hero-orbit-node,
+.hero-orbit-dashed {
+  transform-box: view-box;
+  transform-origin: 600px 740px;
+  animation: hero-spin linear infinite;
+}
+.hero-orbit-dashed {
+  animation-duration: 100s;
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 지평선 유성: 12s마다 원호를 한 번 가로지르고 잠시 쉼 */
+.hero-meteor path {
+  stroke-dasharray: 9 200;
+  stroke-dashoffset: 9;
+  animation: hero-meteor 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes hero-meteor {
+  0% {
+    stroke-dashoffset: 9;
+  }
+  62%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* 하단 글로우가 천천히 숨 쉬듯 밝아졌다 가라앉음 */
+.hero-horizon-glow {
+  will-change: opacity;
+  animation: hero-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes hero-breathe {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 별빛 일부만 서로 다른 박자로 반짝임 (주기·지연은 HeroBackdrop.tsx) */
+.hero-twinkle {
+  animation: hero-twinkle 4s ease-in-out infinite alternate both;
+}
+@keyframes hero-twinkle {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
 /* 이름 크기·자간 */
 .hero-title {
   font-size: clamp(2.75rem, 7.2vw, 4.75rem);
@@ -215,8 +278,19 @@ section {
     transition: none;
   }
   .hero-intro,
-  .hero-bg {
+  .hero-bg,
+  .hero-orbit-node,
+  .hero-orbit-dashed,
+  .hero-horizon-glow,
+  .hero-twinkle {
     animation: none;
+  }
+  /* 유성은 숨김 (정적 상태 = 하이라이트 없는 원호) */
+  .hero-meteor {
+    display: none;
+  }
+  .hero-horizon-glow {
+    will-change: auto;
   }
   .hero-cta:hover {
     transform: none;
