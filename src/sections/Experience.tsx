@@ -141,8 +141,12 @@ export default function Experience() {
   return (
     <Panel id="experience" tone="light">
       <SectionTitle eyebrow="Experience">경력</SectionTitle>
-      {/* 모바일은 들여쓰기를 줄여 카드 폭 확보 */}
-      <ol className="relative space-y-16 border-l-2 border-line pl-5 sm:pl-10">
+      {/* 모바일은 들여쓰기를 줄여 카드 폭 확보. 히어로 "프로젝트 보기" 버튼의 도착 지점(첫 회사·프로젝트 시작) */}
+      <ol
+        id="experience-projects"
+        data-anchor
+        className="relative space-y-16 border-l-2 border-line pl-5 sm:pl-10"
+      >
         {(profile.experience as ExperienceItem[]).map((e) => (
           <Company key={`${e.company}-${e.period}`} e={e} />
         ))}

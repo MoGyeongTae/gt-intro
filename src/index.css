@@ -61,7 +61,7 @@ body {
 
 /*
   헤더 링크로 이동했을 때 섹션 위에 남길 여백 — 떠 있는 헤더 아래로 섹션 라벨이 여유 있게 보이도록.
-  (Nav의 scrollToSection도 이 값을 읽어서 씀)
+  (Nav·히어로 CTA의 scrollToSection도 이 값을 읽어서 씀)
 */
 section {
   scroll-margin-top: 2.5rem;
@@ -69,6 +69,18 @@ section {
 @media (min-width: 640px) {
   section {
     scroll-margin-top: 3.5rem;
+  }
+}
+/*
+  섹션 안 앵커(data-anchor)는 패널 위 여백(pt-24)이 없으므로 떠 있는 헤더 높이만큼 직접 비움.
+  헤더 바닥: 모바일 0.75rem + 3rem = 3.75rem, 640px 이상 0.75rem + 3.5rem = 4.25rem → 그 아래 여유 1.5~2rem
+*/
+[data-anchor] {
+  scroll-margin-top: 5.25rem;
+}
+@media (min-width: 640px) {
+  [data-anchor] {
+    scroll-margin-top: 6.25rem;
   }
 }
 
@@ -116,23 +128,6 @@ section {
 /* 딥 다크 베이스 (위 #0E0F11 → 아래 #141416) */
 .hero {
   background: linear-gradient(to bottom, #0e0f11 0%, #141416 100%);
-  /* 커서 위치 (HeroBackdrop이 갱신). 터치·움직임 줄이기에서는 가운데 고정 */
-  --mx: 50%;
-  --my: 45%;
-}
-
-/* 도트 매트릭스: 28px 간격 미세 점, 커서 주변 약 320px 원 안에서만 드러남 */
-.hero-dots {
-  background-image: radial-gradient(rgb(255 255 255 / 0.15) 1px, transparent 1.5px);
-  background-size: 28px 28px;
-  background-position: 14px 14px;
-  -webkit-mask-image: radial-gradient(circle 160px at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
-  mask-image: radial-gradient(circle 160px at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
-}
-
-/* 커서를 따라오는 약한 샴페인 빛 */
-.hero-spot {
-  background: radial-gradient(circle 260px at var(--mx) var(--my), rgb(236 225 204 / 0.12), transparent 70%);
 }
 
 /* 지평선 묶음: 스크롤하면 아래 중앙을 기준으로 천천히 커짐 */

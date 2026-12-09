@@ -48,7 +48,7 @@ export default function Hero() {
       data-tone="dark"
       className="hero sticky top-0 flex min-h-svh items-center overflow-hidden text-on-dark"
     >
-      {/* 배경: 하단 지평선 원호 + 커서 도트 매트릭스. 처음 들어올 때 살짝 줌아웃됩니다. */}
+      {/* 배경: 하단 지평선 원호. 처음 들어올 때 살짝 줌아웃됩니다. */}
       <HeroBackdrop horizonRef={horizonRef} />
 
       {/* 지평선 위 빈 공간을 남기려고 아래 여백을 더 크게 */}
@@ -65,11 +65,11 @@ export default function Hero() {
         </h1>
         <div className="hero-intro mt-10 flex justify-center" style={{ animationDelay: "240ms" }}>
           <a
-            href="#projects"
+            href="#experience-projects"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection("projects");
-              history.replaceState(null, "", "#projects");
+              scrollToSection("experience-projects");
+              history.replaceState(null, "", "#experience-projects");
             }}
             className="hero-cta inline-flex items-center gap-1.5 rounded-full bg-[#F5F1E8] px-6 py-3 text-sm font-bold text-[#141413] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2D2B5]"
           >
