@@ -150,33 +150,28 @@ section {
   );
 }
 
-/* 넓게 걸친 원호: 큰 원의 윗부분만 화면 하단에 걸침 */
-.hero-horizon-arc {
+/* 정밀 기하학 궤도 SVG: 하단 중앙 기준, 가장 안쪽 궤도(r=330)가 지평선 역할
+   궤도 꼭대기 높이 = SVG 너비 × 150/1200 = 너비/8 → 글로우 위치(--arc-rise)와 맞춤 */
+.hero-geo {
   left: 50%;
-  top: calc(100% - var(--arc-rise));
-  width: var(--arc-size);
-  height: var(--arc-size);
+  bottom: 0;
+  width: var(--geo-w);
+  height: auto;
   translate: -50% 0;
-  border-radius: 50%;
-  border-top: 1.5px solid rgb(240 230 210 / 0.5);
-  /* 림 글로우 (바깥 위로) + 원 안쪽은 아래로 갈수록 바탕색으로 가라앉음 */
-  box-shadow:
-    0 -6px 28px -4px rgb(224 208 178 / 0.18),
-    inset 0 10px 36px -10px rgb(224 208 178 / 0.18);
-  background: linear-gradient(to bottom, rgb(20 20 22 / 0.55) 0%, #141416 28%);
+  overflow: visible;
 }
 .hero-horizon,
-.hero-horizon-arc,
-.hero-horizon-glow {
-  --arc-size: max(240vw, 2000px);
-  --arc-rise: 17vh;
+.hero-horizon-glow,
+.hero-geo {
+  --geo-w: max(100vw, 1100px);
+  --arc-rise: calc(var(--geo-w) / 8);
 }
+/* 모바일: 궤도가 화면 폭보다 넓게 걸치도록 키워서 지평선 느낌 유지 (양옆 장식은 잘림) */
 @media (max-width: 639px) {
   .hero-horizon,
-  .hero-horizon-arc,
-  .hero-horizon-glow {
-    --arc-size: 340vw;
-    --arc-rise: 15vh;
+  .hero-horizon-glow,
+  .hero-geo {
+    --geo-w: 210vw;
   }
 }
 
