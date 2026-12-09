@@ -61,7 +61,7 @@ body {
 
 /*
   헤더 링크로 이동했을 때 섹션 위에 남길 여백 — 떠 있는 헤더 아래로 섹션 라벨이 여유 있게 보이도록.
-  (Nav의 scrollToSection도 이 값을 읽어서 씀)
+  (Nav·히어로 CTA의 scrollToSection도 이 값을 읽어서 씀)
 */
 section {
   scroll-margin-top: 2.5rem;
@@ -69,6 +69,18 @@ section {
 @media (min-width: 640px) {
   section {
     scroll-margin-top: 3.5rem;
+  }
+}
+/*
+  섹션 안 앵커(data-anchor)는 패널 위 여백(pt-24)이 없으므로 떠 있는 헤더 높이만큼 직접 비움.
+  헤더 바닥: 모바일 0.75rem + 3rem = 3.75rem, 640px 이상 0.75rem + 3.5rem = 4.25rem → 그 아래 여유 1.5~2rem
+*/
+[data-anchor] {
+  scroll-margin-top: 5.25rem;
+}
+@media (min-width: 640px) {
+  [data-anchor] {
+    scroll-margin-top: 6.25rem;
   }
 }
 
@@ -90,13 +102,15 @@ section {
 }
 
 /* 첫 화면 진입: 글자가 차례로 떠오름 */
+/* 서브 문구 → 이름 → CTA 순서로 90ms 간격 진입 (지연은 Hero.tsx).
+   from만 정의해 끝 상태는 기본값(보임) — 애니메이션이 안 돌아도 숨지 않음 */
 .hero-intro {
-  animation: hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(12px);
   }
 }
 
@@ -111,100 +125,189 @@ section {
   }
 }
 
-/* 스크롤 안내 점 */
-.scroll-dot {
-  animation: scroll-dot 1.6s ease-in-out infinite;
+/* ───────── 히어로: 호라이즌 아크 + 샴페인 실버 ───────── */
+
+/* 딥 다크 베이스 (위 #0E0F11 → 아래 #141416) */
+.hero {
+  background: linear-gradient(to bottom, #0e0f11 0%, #141416 100%);
 }
-@keyframes scroll-dot {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
+
+/* 지평선 묶음: 스크롤하면 아래 중앙을 기준으로 천천히 커짐 */
+.hero-horizon {
+  transform-origin: 50% 100%;
+}
+
+/* 하단 방사형 글로우: 원호 꼭대기에서 위아래로 번짐 */
+.hero-horizon-glow {
+  left: 50%;
+  bottom: calc(var(--arc-rise) - 32vh);
+  width: max(140vw, 760px);
+  height: 64vh;
+  translate: -50% 0;
+  background: radial-gradient(
+    closest-side,
+    rgb(235 224 202 / 0.3) 0%,
+    rgb(196 174 138 / 0.13) 45%,
+    transparent 100%
+  );
+}
+
+/* 정밀 기하학 궤도 SVG: 하단 중앙 기준, 가장 안쪽 궤도(r=330)가 지평선 역할
+   궤도 꼭대기 높이 = SVG 너비 × 150/1200 = 너비/8 → 글로우 위치(--arc-rise)와 맞춤 */
+.hero-geo {
+  left: 50%;
+  bottom: 0;
+  width: var(--geo-w);
+  height: auto;
+  translate: -50% 0;
+  overflow: visible;
+}
+.hero-horizon,
+.hero-horizon-glow,
+.hero-geo {
+  --geo-w: max(100vw, 1100px);
+  --arc-rise: calc(var(--geo-w) / 8);
+}
+/* 모바일: 궤도가 화면 폭보다 넓게 걸치도록 키워서 지평선 느낌 유지 (양옆 장식은 잘림) */
+@media (max-width: 639px) {
+  .hero-horizon,
+  .hero-horizon-glow,
+  .hero-geo {
+    --geo-w: 210vw;
   }
-  30% {
+}
+
+/* ───────── 히어로 모션: 마우스 없이 스스로, 느리고 은은하게 ───────── */
+
+/* SVG 요소를 궤도 중심(600, 740 — viewBox 좌표) 기준으로 회전 */
+.hero-orbit-node,
+.hero-orbit-dashed {
+  transform-box: view-box;
+  transform-origin: 600px 740px;
+  animation: hero-spin linear infinite;
+}
+.hero-orbit-dashed {
+  animation-duration: 100s;
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 지평선 유성: 12s마다 원호를 한 번 가로지르고 잠시 쉼 */
+.hero-meteor path {
+  stroke-dasharray: 9 200;
+  stroke-dashoffset: 9;
+  animation: hero-meteor 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes hero-meteor {
+  0% {
+    stroke-dashoffset: 9;
+  }
+  62%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* 하단 글로우가 천천히 숨 쉬듯 밝아졌다 가라앉음 */
+.hero-horizon-glow {
+  will-change: opacity;
+  animation: hero-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes hero-breathe {
+  from {
+    opacity: 0.78;
+  }
+  to {
     opacity: 1;
   }
-  100% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
 }
 
-/* 히어로 오로라: 빛 덩어리 3개가 서로 다른 주기로 천천히 떠다님
-   (주기를 18·24·31초로 엇갈려 반복 패턴이 잘 안 보이게) */
-.aurora {
-  will-change: transform;
+/* 별빛 일부만 서로 다른 박자로 반짝임 (주기·지연은 HeroBackdrop.tsx) */
+.hero-twinkle {
+  animation: hero-twinkle 4s ease-in-out infinite alternate both;
 }
-.aurora-1 {
-  animation: aurora-1 18s ease-in-out infinite alternate;
-}
-.aurora-2 {
-  animation: aurora-2 24s ease-in-out infinite alternate;
-}
-.aurora-3 {
-  animation: aurora-3 31s ease-in-out infinite alternate;
-}
-@keyframes aurora-1 {
-  to {
-    transform: translate(-12vw, 10vh) scale(1.15);
-  }
-}
-@keyframes aurora-2 {
-  to {
-    transform: translate(10vw, -12vh) scale(0.85);
-  }
-}
-@keyframes aurora-3 {
-  to {
-    transform: translate(18vw, -8vh) scale(1.2);
-  }
-}
-
-/* 히어로 코드 기호: 위아래로 둥실 + 살짝 흔들림 (기울기 --tilt, 주기는 기호마다 다름) */
-.glyph-float {
-  transform: rotate(var(--tilt, 0deg));
-  animation: glyph-float 7s ease-in-out infinite;
-}
-@keyframes glyph-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-  }
-  50% {
-    transform: translateY(-16px) rotate(calc(var(--tilt, 0deg) + 5deg));
-  }
-}
-
-/* 히어로 이름: 앰버 그라디언트 + 등장 직후 빛이 한 번 왼쪽→오른쪽으로 훑음 */
-.name-shine {
-  background-image: linear-gradient(
-    110deg,
-    #f59e0b 0%,
-    #fbbf24 35%,
-    #fff7d6 48%,
-    #fde68a 56%,
-    #f59e0b 100%
-  );
-  background-size: 250% 100%;
-  background-position: 0% 0;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: name-shine 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
-}
-@keyframes name-shine {
+@keyframes hero-twinkle {
   from {
-    background-position: 100% 0;
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.55;
   }
 }
 
-/* 히어로 이름 끝 커서: 터미널처럼 딱딱 깜빡임 */
-.caret {
-  animation: caret-blink 1.1s steps(1) infinite;
+/* 이름: 2톤 단색 (그라데이션·광채 없이 선명하게) */
+.hero-title {
+  font-size: clamp(2.75rem, 7.2vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+  color: #f5f2eb;
 }
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
+.hero-name {
+  color: #e8d3a8;
+}
+
+/* 서브 문구: 양옆 헤어라인이 바깥쪽으로 사라짐 */
+.hero-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: rgba(235, 229, 218, 0.74);
+}
+.hero-sub::before,
+.hero-sub::after {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 1px;
+}
+.hero-sub::before {
+  background: linear-gradient(to left, rgba(236, 216, 174, 0.44), transparent);
+}
+.hero-sub::after {
+  background: linear-gradient(to right, rgba(236, 216, 174, 0.44), transparent);
+}
+/* 좁은 화면에서 줄바꿈이 생길 수 있으니 헤어라인은 숨김 */
+@media (max-width: 439px) {
+  .hero-sub::before,
+  .hero-sub::after {
+    display: none;
   }
+}
+
+/* CTA: 글래스 버튼 (바뀌는 속성만 트랜지션) */
+.hero-cta {
+  color: #f7f4ed;
+  font-weight: 600;
+  background: rgba(255, 248, 232, 0.07);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 224, 178, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 236, 0.2),
+    0 8px 28px rgba(0, 0, 0, 0.32);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-cta-arrow {
+  color: #e8d3a8;
+}
+.hero-cta:hover {
+  background: rgba(245, 224, 178, 0.15);
+  border-color: rgba(248, 226, 176, 0.58);
+  transform: translateY(-2px);
+}
+.hero-cta:focus-visible {
+  outline: 2px solid #e8d3a8;
+  outline-offset: 4px;
 }
 
 /* 움직임 줄이기 설정을 켠 사용자에게는 효과를 끔 */
@@ -219,11 +322,20 @@ section {
   }
   .hero-intro,
   .hero-bg,
-  .scroll-dot,
-  .aurora,
-  .glyph-float,
-  .name-shine,
-  .caret {
+  .hero-orbit-node,
+  .hero-orbit-dashed,
+  .hero-horizon-glow,
+  .hero-twinkle {
     animation: none;
+  }
+  /* 유성은 숨김 (정적 상태 = 하이라이트 없는 원호) */
+  .hero-meteor {
+    display: none;
+  }
+  .hero-horizon-glow {
+    will-change: auto;
+  }
+  .hero-cta:hover {
+    transform: none;
   }
 }

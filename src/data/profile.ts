@@ -65,7 +65,7 @@ export type ProjectLink = {
 
 export const profile = {
   name: "모경태",
-  tagline: "디테일을 중요시 여기는 개발자",
+  tagline: "디테일을 중요시 여기는 프론트엔드 개발자",
   /**
    * 소개 섹션 옆 사진 (public/ 기준, 예: "/photo.jpg"). 비워 두면 빈 자리 표시가 보여요.
    * 4:5 세로 비율 칸에 꽉 채워 잘리니, 얼굴이 잘리면 photoPosition으로 기준점을 옮겨요.

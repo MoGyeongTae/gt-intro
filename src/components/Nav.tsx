@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { profile } from "../data/profile";
+import { scrollToSection } from "../utils/scrollToSection";
 
 /** 헤더에서 바로 갈 수 있는 섹션 (id는 각 Panel의 id) */
 const LINKS = [
@@ -27,27 +28,11 @@ function sectionAt(y: number) {
   return hit;
 }
 
-/**
- * 패널은 sticky라 위로 지나간 패널의 "지금 위치"는 원래 자리와 다름.
- * 잠깐 sticky와 덮일 때의 축소(transform)를 풀고 원래 자리를 재서 그곳(위 여백 포함)으로 스크롤합니다.
- */
-function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const { position, transform } = el.style;
-  el.style.position = "static"; // static은 top 값을 무시하므로 원래 자리 그대로
-  el.style.transform = "none";
-  const y = el.getBoundingClientRect().top + window.scrollY;
-  el.style.position = position;
-  el.style.transform = transform;
-  // 섹션 위 여백 (index.css의 scroll-margin-top) 만큼 덜 내려가서 라벨이 헤더에 가리지 않게
-  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-  window.scrollTo({ top: Math.max(0, Math.round(y - margin)), behavior: "smooth" });
-}
-
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [tone, setTone] = useState<"dark" | "light">("dark");
+  // 헤더 아래가 히어로일 때: 강조색을 히어로의 샴페인 톤에 맞춤
+  const [onHero, setOnHero] = useState(true);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -58,6 +43,7 @@ export default function Nav() {
       setScrolled(window.scrollY > 24);
       const under = sectionAt(PROBE_Y);
       setTone(under && under.dataset.tone !== "dark" ? "light" : "dark");
+      setOnHero(under?.id === "top");
       // 현재 섹션: 화면 위쪽 40% 지점에 보이는 섹션
       // (페이지 맨 끝이면 짧은 마지막 섹션(연락처)이 40% 지점까지 못 올라오므로 마지막 링크로)
       const atEnd =
@@ -130,7 +116,11 @@ export default function Nav() {
             }}
             className="shrink-0 font-bold"
           >
-            <span className={light ? "text-accent" : "text-accent-light"}>프론트엔드</span>{" "}
+            <span
+              className={`transition-colors duration-300 ${light ? "text-accent" : onHero ? "text-[#E8D3A8]" : "text-accent-light"}`}
+            >
+              프론트엔드
+            </span>{" "}
             {profile.name}
           </a>
 

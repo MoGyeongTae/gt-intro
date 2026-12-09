@@ -1,117 +1,196 @@
-import { useEffect, useRef, type Ref } from "react";
-import FloatingGlyphs from "./FloatingGlyphs";
+import type { Ref } from "react";
 
 /*
-  히어로 배경 효과
-  ─ 흐르는 오로라: 따뜻한 빛 덩어리 3개가 서로 다른 속도로 천천히 떠다님 (CSS 애니메이션)
-  ─ 떠다니는 코드 기호: 마우스 쪽으로 살짝 따라 움직임 (패럴랙스)
-       · 마우스 위치를 화면 가운데 기준 -1 ~ 1 값(--px, --py)으로 바꿔 기호들에 넘겨줌
-       · 마우스가 없거나(터치 기기) 히어로 밖에 있으면 가운데 주변을 천천히 맴돔
-       · 목표 위치를 바로 따라가지 않고 부드럽게 쫓아감(lerp)
-
-  성능·접근성
-  ─ 무거운 캔버스 없이 그라디언트 + CSS 변수만 사용
-  ─ 히어로가 화면에서 가려지거나 탭이 숨겨지면 움직임 계산을 멈춤
-  ─ "움직임 줄이기" 설정이면 오로라와 기호 모두 제자리에
+  히어로 배경 효과 (정적, 마우스에 반응하지 않음)
+  ─ 방사형 글로우: 가장 안쪽 궤도 꼭대기에서 위아래로 번지는 샴페인 실버 빛
+  ─ 정밀 기하학 궤도 SVG (viewBox 1200×560, 하단 중앙 기준)
+       · 동심원 궤도 4개 — 가장 안쪽(r=330)이 지평선 역할, 안쪽은 바탕색으로 가라앉음
+       · 궤도 위 발광 노드, 여백의 별빛 도트, 중앙 축선 가이드, 좌우 상단 십자 틱
+  ─ 스스로 움직이는 모션 (index.css, 움직임 줄이기 설정이면 모두 정지)
+       · 노드 공전, 지평선 유성, 점선 궤도 회전, 글로우 호흡, 별빛 반짝임
+  ─ 스크롤하면 Hero에서 이 묶음(horizonRef)을 아래 중앙 기준으로 천천히 키움
 */
 
-const GRID = "56px 56px";
-const GRID_LINES = (color: string) =>
-  `linear-gradient(${color} 1px, transparent 1px), linear-gradient(90deg, ${color} 1px, transparent 1px)`;
+const CX = 600;
+const CY = 740;
 
-export default function HeroBackdrop({ auroraRef }: { auroraRef?: Ref<HTMLDivElement> }) {
-  const rootRef = useRef<HTMLDivElement>(null);
+// 안쪽(r=330)·중간(r=420) 궤도의 좌우 대칭 지점
+const nodeAt = (r: number, deg: number) => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: CX + r * Math.sin(rad), y: CY - r * Math.cos(rad) };
+};
+// 노드마다 공전 주기·방향을 달리해 서로 맞물리지 않게 (안쪽은 빠르게, 바깥은 느리게)
+const NODES = [
+  { ...nodeAt(330, -38), gold: true, dur: 32, reverse: false },
+  { ...nodeAt(330, 38), gold: true, dur: 38, reverse: false },
+  { ...nodeAt(420, -52), gold: false, dur: 48, reverse: true },
+  { ...nodeAt(420, 52), gold: false, dur: 56, reverse: true },
+];
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
+// 지평선 유성이 흐르는 길: 화면에 보이는 안쪽 궤도 윗부분(-62° → 62°)
+const METEOR_FROM = nodeAt(330, -62);
+const METEOR_TO = nodeAt(330, 62);
+const METEOR_PATH = `M${METEOR_FROM.x} ${METEOR_FROM.y}A330 330 0 0 1 ${METEOR_TO.x} ${METEOR_TO.y}`;
 
-    // 움직임 줄이기: 기호 제자리 (기본값 0 그대로)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+// 반짝이는 별빛: STARS 인덱스 → [주기(s), 지연(s)]
+const TWINKLE: Record<number, [number, number]> = {
+  0: [4.2, 0],
+  3: [5.4, 1.3],
+  5: [3.6, 2.1],
+  7: [4.8, 0.7],
+  9: [6, 2.8],
+  11: [3.9, 1.8],
+};
 
-    const setParallax = (x: number, y: number) => {
-      const r = root.getBoundingClientRect();
-      root.style.setProperty("--px", ((x - r.width / 2) / (r.width / 2)).toFixed(3));
-      root.style.setProperty("--py", ((y - r.height / 2) / (r.height / 2)).toFixed(3));
-    };
+// 상단·좌우 여백의 별빛 (텍스트가 놓이는 가운데 영역은 비움)
+const STARS: [number, number, number, number][] = [
+  [72, 46, 1.2, 0.28],
+  [188, 118, 1, 0.25],
+  [96, 214, 1.4, 0.3],
+  [372, 236, 1.2, 0.28], // 모바일에서도 보이는 안쪽 별빛
+  [52, 330, 1.1, 0.25],
+  [292, 38, 1.5, 0.28],
+  [1128, 58, 1.3, 0.28],
+  [1004, 126, 1, 0.25],
+  [1112, 196, 1.5, 0.3],
+  [842, 212, 1.1, 0.27], // 모바일에서도 보이는 안쪽 별빛
+  [1150, 318, 1, 0.25],
+  [906, 30, 1.2, 0.27],
+];
 
-    const center = () => {
-      const r = root.getBoundingClientRect();
-      return { x: r.width / 2, y: r.height / 2, w: r.width, h: r.height };
-    };
+const CROSSES = [
+  [150, 84],
+  [1050, 84],
+];
 
-    let cur = { x: center().x, y: center().y };
-    let mouse: { x: number; y: number } | null = null;
-    let t = 0;
-    let frame = 0;
-    let visible = true;
-
-    const tick = () => {
-      frame = 0;
-      const c = center();
-      t += 0.004;
-      // 마우스가 히어로 위에 있으면 그 위치, 아니면 가운데 주변을 천천히 맴돔
-      const target = mouse ?? {
-        x: c.x + Math.cos(t) * c.w * 0.18,
-        y: c.y + Math.sin(t * 1.3) * c.h * 0.16,
-      };
-      // 남은 거리의 10%씩 다가감 → 부드럽게 쫓아오는 느낌
-      cur = { x: cur.x + (target.x - cur.x) * 0.1, y: cur.y + (target.y - cur.y) * 0.1 };
-      setParallax(cur.x, cur.y);
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
-    };
-    const start = () => {
-      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
-    };
-
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return; // 터치는 자동 움직임 유지
-      const r = root.getBoundingClientRect();
-      const inside =
-        e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      mouse = inside ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
-    };
-    const onLeave = () => (mouse = null);
-
-    // 히어로가 화면에 보일 때만 계산
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      start();
-    });
-    io.observe(root);
-    const onVisibility = () => start();
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
-    document.addEventListener("visibilitychange", onVisibility);
-    start();
-
-    return () => {
-      cancelAnimationFrame(frame);
-      io.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, []);
-
+export default function HeroBackdrop({ horizonRef }: { horizonRef?: Ref<HTMLDivElement> }) {
   return (
-    <div ref={rootRef} aria-hidden className="hero-bg pointer-events-none absolute inset-0">
-      {/* 오로라: 스크롤하면 Hero에서 이 묶음 전체를 천천히 키웁니다 (auroraRef) */}
-      <div ref={auroraRef} className="absolute inset-0">
-        <div className="aurora aurora-1 absolute top-[-25%] right-[-10%] h-[65vmax] w-[65vmax] rounded-full bg-[radial-gradient(closest-side,rgb(245_158_11/0.22),transparent)]" />
-        <div className="aurora aurora-2 absolute top-[20%] right-[20%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(closest-side,rgb(180_83_9/0.26),transparent)]" />
-        <div className="aurora aurora-3 absolute bottom-[-30%] left-[-15%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(closest-side,rgb(253_230_138/0.08),transparent)]" />
+    <div aria-hidden className="hero-bg pointer-events-none absolute inset-0">
+      <div ref={horizonRef} className="hero-horizon absolute inset-0">
+        <div className="hero-horizon-glow absolute" />
+        <svg
+          className="hero-geo absolute"
+          viewBox="0 0 1200 560"
+          preserveAspectRatio="xMidYMax meet"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            {/* 안쪽 궤도: 꼭대기에서 아래로 갈수록 사라지는 샴페인 실버-골드 */}
+            <linearGradient
+              id="hero-orbit-inner"
+              gradientUnits="userSpaceOnUse"
+              x1={CX}
+              y1={CY - 330}
+              x2={CX}
+              y2={560}
+            >
+              <stop offset="0" stopColor="#FBE6B4" stopOpacity="0.72" />
+              <stop offset="0.5" stopColor="#DCC59E" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#DCC59E" stopOpacity="0" />
+            </linearGradient>
+            {/* 지평선 안쪽: 위는 반투명, 아래로 갈수록 바탕색으로 가라앉음 */}
+            <linearGradient
+              id="hero-orbit-disk"
+              gradientUnits="userSpaceOnUse"
+              x1={CX}
+              y1={CY - 330}
+              x2={CX}
+              y2={CY - 330 + 70}
+            >
+              <stop offset="0" stopColor="#141416" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#141416" stopOpacity="1" />
+            </linearGradient>
+            <radialGradient id="hero-node-halo">
+              <stop offset="0" stopColor="#F5D487" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#F5D487" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* 중앙 좌표 축선 */}
+          <g stroke="rgba(255, 255, 255, 0.04)" strokeWidth="1" strokeDasharray="3 5">
+            <line x1={CX} y1="0" x2={CX} y2="560" />
+            <line x1="0" y1="280" x2="1200" y2="280" />
+          </g>
+
+          {/* 바깥 궤도들 */}
+          <g fill="none">
+            <circle cx={CX} cy={CY} r="630" stroke="rgba(255, 255, 255, 0.04)" strokeWidth="1" />
+            <circle cx={CX} cy={CY} r="520" stroke="rgba(255, 255, 255, 0.075)" strokeWidth="1" />
+            <circle
+              className="hero-orbit-dashed"
+              cx={CX}
+              cy={CY}
+              r="420"
+              stroke="rgba(242, 222, 180, 0.16)"
+              strokeWidth="1.2"
+              strokeDasharray="2 6"
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* 가장 안쪽 궤도 = 지평선 */}
+          <circle cx={CX} cy={CY} r="330" fill="url(#hero-orbit-disk)" />
+          <circle
+            cx={CX}
+            cy={CY}
+            r="330"
+            fill="none"
+            stroke="url(#hero-orbit-inner)"
+            strokeWidth="1.6"
+          />
+
+          {/* 지평선 유성: 원호를 따라 짧고 밝은 하이라이트가 천천히 흐름 (pathLength 100 기준) */}
+          <g className="hero-meteor" fill="none" strokeLinecap="round">
+            <path d={METEOR_PATH} pathLength={100} stroke="rgba(251, 230, 180, 0.22)" strokeWidth="5" />
+            <path d={METEOR_PATH} pathLength={100} stroke="#FFF6DE" strokeWidth="1.8" />
+          </g>
+
+          {/* 발광 노드 */}
+          {NODES.map(({ x, y, gold, dur, reverse }, i) => (
+            <g
+              key={i}
+              className="hero-orbit-node"
+              style={{ animationDuration: `${dur}s`, animationDirection: reverse ? "reverse" : "normal" }}
+            >
+              <circle cx={x} cy={y} r={gold ? 10 : 7} fill="url(#hero-node-halo)" />
+              <circle
+                cx={x}
+                cy={y}
+                r={gold ? 3 : 2.2}
+                fill={gold ? "#F5D487" : "#FFFFFF"}
+                opacity={gold ? 0.75 : 0.45}
+              />
+            </g>
+          ))}
+
+          {/* 별빛 도트 */}
+          <g fill="#F5E6C4">
+            {STARS.map(([x, y, r, o], i) => (
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r={r}
+                opacity={o}
+                className={TWINKLE[i] ? "hero-twinkle" : undefined}
+                style={
+                  TWINKLE[i]
+                    ? { animationDuration: `${TWINKLE[i][0]}s`, animationDelay: `${TWINKLE[i][1]}s` }
+                    : undefined
+                }
+              />
+            ))}
+          </g>
+
+          {/* 십자 틱 마크 (12×12) */}
+          <g stroke="rgba(245, 212, 135, 0.35)" strokeWidth="1" strokeLinecap="round">
+            {CROSSES.map(([x, y]) => (
+              <path key={x} d={`M${x - 6} ${y}H${x + 6}M${x} ${y - 6}V${y + 6}`} />
+            ))}
+          </g>
+        </svg>
       </div>
-
-      {/* 기본 격자 (옅게, 오른쪽 위로 갈수록 보임) */}
-      <div
-        className="absolute inset-0 mask-[radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
-        style={{ backgroundImage: GRID_LINES("rgb(255 255 255 / 0.04)"), backgroundSize: GRID }}
-      />
-
-      {/* 떠다니는 코드 기호 — 마우스 쪽으로 살짝 따라 움직임 */}
-      <FloatingGlyphs />
     </div>
   );
 }
