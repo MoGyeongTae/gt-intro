@@ -1,117 +1,82 @@
 import { useEffect, useRef, type Ref } from "react";
-import FloatingGlyphs from "./FloatingGlyphs";
 
 /*
   히어로 배경 효과
-  ─ 흐르는 오로라: 따뜻한 빛 덩어리 3개가 서로 다른 속도로 천천히 떠다님 (CSS 애니메이션)
-  ─ 떠다니는 코드 기호: 마우스 쪽으로 살짝 따라 움직임 (패럴랙스)
-       · 마우스 위치를 화면 가운데 기준 -1 ~ 1 값(--px, --py)으로 바꿔 기호들에 넘겨줌
-       · 마우스가 없거나(터치 기기) 히어로 밖에 있으면 가운데 주변을 천천히 맴돔
-       · 목표 위치를 바로 따라가지 않고 부드럽게 쫓아감(lerp)
+  ─ 지평선 원호: 화면 하단 중앙에 넓게 걸친 샴페인 실버 원호 + 아래에서 번지는 방사형 빛
+       · 스크롤하면 바로 아래 소개 패널(둥근 모서리)이 이 지평선 위로 덮으며 올라옴
+  ─ 도트 매트릭스 + 스포트라이트: 28px 간격의 옅은 점이 커서 주변(약 320px 원)에서만 드러나고,
+    커서를 따라 약한 샴페인 빛이 따라옴
+       · 커서 위치를 CSS 변수(--mx, --my)로 넘기고, 목표 위치를 부드럽게 쫓아감(lerp)
+       · 움직일 때만 rAF를 돌리고, 따라잡으면 멈춤
 
   성능·접근성
-  ─ 무거운 캔버스 없이 그라디언트 + CSS 변수만 사용
-  ─ 히어로가 화면에서 가려지거나 탭이 숨겨지면 움직임 계산을 멈춤
-  ─ "움직임 줄이기" 설정이면 오로라와 기호 모두 제자리에
+  ─ 캔버스 없이 그라디언트 + 마스크 + CSS 변수만 사용
+  ─ 터치 기기·"움직임 줄이기" 설정에서는 가운데 고정 (기본값 그대로)
 */
 
-const GRID = "56px 56px";
-const GRID_LINES = (color: string) =>
-  `linear-gradient(${color} 1px, transparent 1px), linear-gradient(90deg, ${color} 1px, transparent 1px)`;
-
-export default function HeroBackdrop({ auroraRef }: { auroraRef?: Ref<HTMLDivElement> }) {
+export default function HeroBackdrop({ horizonRef }: { horizonRef?: Ref<HTMLDivElement> }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-
-    // 움직임 줄이기: 기호 제자리 (기본값 0 그대로)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // 마우스처럼 정확히 가리키는 입력이 없으면(터치) 가운데 고정
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const setParallax = (x: number, y: number) => {
-      const r = root.getBoundingClientRect();
-      root.style.setProperty("--px", ((x - r.width / 2) / (r.width / 2)).toFixed(3));
-      root.style.setProperty("--py", ((y - r.height / 2) / (r.height / 2)).toFixed(3));
-    };
-
-    const center = () => {
-      const r = root.getBoundingClientRect();
-      return { x: r.width / 2, y: r.height / 2, w: r.width, h: r.height };
-    };
-
-    let cur = { x: center().x, y: center().y };
-    let mouse: { x: number; y: number } | null = null;
-    let t = 0;
+    let cur: { x: number; y: number } | null = null;
+    let target: { x: number; y: number } | null = null;
     let frame = 0;
-    let visible = true;
+
+    const apply = (p: { x: number; y: number }) => {
+      root.style.setProperty("--mx", `${p.x.toFixed(1)}px`);
+      root.style.setProperty("--my", `${p.y.toFixed(1)}px`);
+    };
 
     const tick = () => {
       frame = 0;
-      const c = center();
-      t += 0.004;
-      // 마우스가 히어로 위에 있으면 그 위치, 아니면 가운데 주변을 천천히 맴돔
-      const target = mouse ?? {
-        x: c.x + Math.cos(t) * c.w * 0.18,
-        y: c.y + Math.sin(t * 1.3) * c.h * 0.16,
-      };
-      // 남은 거리의 10%씩 다가감 → 부드럽게 쫓아오는 느낌
-      cur = { x: cur.x + (target.x - cur.x) * 0.1, y: cur.y + (target.y - cur.y) * 0.1 };
-      setParallax(cur.x, cur.y);
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
-    };
-    const start = () => {
-      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
+      if (!target) return;
+      if (!cur) cur = { ...target };
+      // 남은 거리의 18%씩 다가감 → 부드럽게 쫓아오는 느낌
+      cur = { x: cur.x + (target.x - cur.x) * 0.18, y: cur.y + (target.y - cur.y) * 0.18 };
+      apply(cur);
+      if (Math.abs(target.x - cur.x) > 0.5 || Math.abs(target.y - cur.y) > 0.5) {
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return; // 터치는 자동 움직임 유지
+      if (e.pointerType !== "mouse") return;
       const r = root.getBoundingClientRect();
-      const inside =
-        e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      mouse = inside ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
+      // 히어로가 화면에서 완전히 가려졌으면 계산하지 않음
+      if (r.bottom <= 0) return;
+      if (!cur) {
+        // 처음에는 화면 가운데에서 출발해 커서 쪽으로 미끄러짐
+        cur = { x: r.width / 2, y: r.height / 2 };
+      }
+      target = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (!frame) frame = requestAnimationFrame(tick);
     };
-    const onLeave = () => (mouse = null);
-
-    // 히어로가 화면에 보일 때만 계산
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      start();
-    });
-    io.observe(root);
-    const onVisibility = () => start();
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
-    document.addEventListener("visibilitychange", onVisibility);
-    start();
-
     return () => {
       cancelAnimationFrame(frame);
-      io.disconnect();
       window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   return (
     <div ref={rootRef} aria-hidden className="hero-bg pointer-events-none absolute inset-0">
-      {/* 오로라: 스크롤하면 Hero에서 이 묶음 전체를 천천히 키웁니다 (auroraRef) */}
-      <div ref={auroraRef} className="absolute inset-0">
-        <div className="aurora aurora-1 absolute top-[-25%] right-[-10%] h-[65vmax] w-[65vmax] rounded-full bg-[radial-gradient(closest-side,rgb(245_158_11/0.22),transparent)]" />
-        <div className="aurora aurora-2 absolute top-[20%] right-[20%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(closest-side,rgb(180_83_9/0.26),transparent)]" />
-        <div className="aurora aurora-3 absolute bottom-[-30%] left-[-15%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(closest-side,rgb(253_230_138/0.08),transparent)]" />
+      {/* 도트 매트릭스: 커서 주변 원 안에서만 보임 */}
+      <div className="hero-dots absolute inset-0" />
+      {/* 커서를 따라오는 약한 샴페인 빛 */}
+      <div className="hero-spot absolute inset-0" />
+
+      {/* 지평선: 스크롤하면 Hero에서 이 묶음을 천천히 키웁니다 (horizonRef) */}
+      <div ref={horizonRef} className="hero-horizon absolute inset-0">
+        <div className="hero-horizon-glow absolute" />
+        <div className="hero-horizon-arc absolute" />
       </div>
-
-      {/* 기본 격자 (옅게, 오른쪽 위로 갈수록 보임) */}
-      <div
-        className="absolute inset-0 mask-[radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
-        style={{ backgroundImage: GRID_LINES("rgb(255 255 255 / 0.04)"), backgroundSize: GRID }}
-      />
-
-      {/* 떠다니는 코드 기호 — 마우스 쪽으로 살짝 따라 움직임 */}
-      <FloatingGlyphs />
     </div>
   );
 }
