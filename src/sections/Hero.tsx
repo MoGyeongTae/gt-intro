@@ -56,9 +56,9 @@ export default function Hero() {
         ref={contentRef}
         className="relative mx-auto w-full max-w-5xl px-6 pt-20 pb-[22svh] text-center sm:px-10"
       >
-        <p className="hero-intro text-base font-medium text-[#B7B1A6]">{profile.tagline}</p>
+        <p className="hero-intro text-[17px] font-medium text-[#E6E2DA] sm:text-lg">{profile.tagline}</p>
         <h1
-          className="hero-intro hero-title mt-5 font-extrabold text-[#FAF7F0]"
+          className="hero-intro hero-title mt-5 font-extrabold text-white"
           style={{ animationDelay: "120ms" }}
         >
           <span className="hero-name">{profile.name}</span>입니다.
@@ -71,7 +71,7 @@ export default function Hero() {
               scrollToSection("experience-projects");
               history.replaceState(null, "", "#experience-projects");
             }}
-            className="hero-cta inline-flex items-center gap-1.5 rounded-full bg-[#F5F1E8] px-6 py-3 text-sm font-bold text-[#141413] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2D2B5]"
+            className="hero-cta inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2D2B5]"
           >
             프로젝트 보기 <span aria-hidden>↓</span>
           </a>
