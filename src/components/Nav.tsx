@@ -117,7 +117,7 @@ export default function Nav() {
             className="shrink-0 font-bold"
           >
             <span
-              className={`transition-colors duration-300 ${light ? "text-accent" : onHero ? "text-[#F5D487]" : "text-accent-light"}`}
+              className={`transition-colors duration-300 ${light ? "text-accent" : onHero ? "text-[#E8D3A8]" : "text-accent-light"}`}
             >
               프론트엔드
             </span>{" "}
