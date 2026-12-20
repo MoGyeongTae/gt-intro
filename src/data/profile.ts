@@ -350,29 +350,37 @@ export const profile = {
   ] satisfies Experience[],
   projects: [
     {
-      title: "[외주] Authlabs 설문 작성 및 만족도 데이터 관리 페이지",
-      period: "2024.05",
+      title: "월간 가계부 웹 서비스",
+      period: "2026.12 - 현재",
       description: [
-        "Authlabs(오스랩스) 외주 프로젝트",
-        "Authlabs가 진행하던 외주 프로젝트에 참여하였음",
-        "기능 중 설문조사 템플릿 관리, 설문조사 UI, 설문조사 데이터 엑셀 다운&업로드 구현 등을 담당",
+        "월간 캘린더 기반으로 수입·지출·예산·정기·할부·통계를 한 화면에서 관리할 수 있는 풀스택 웹 가계부 프로젝트",
+        "기획·디자인·프론트엔드·백엔드·인프라 배포까지 전 과정을 직접 담당",
+        "Next.js(정적 Export)·TanStack Query·Zustand·Tailwind CSS·Chart.js로 프론트를 구성하고, 회원가입 없이 바로 기능을 써볼 수 있는 1클릭 체험 모드를 구현",
+        "NestJS·Prisma·Supabase(PostgreSQL)로 REST API와 JWT·Refresh 쿠키 인증을 구축",
+        "프론트는 AWS Amplify, 백엔드는 AWS Lightsail(Docker + Caddy 자동 HTTPS)로 분리 배포하여 운영 중",
       ],
-      stack: ["Vue3", "Vite", "Pinia"],
-    },
-    {
-      title:
-        "로스트아크 게임 경매장 알리미 및 시세 차트 페이지 ( 프로젝트명 : 로아옥션 )",
-      period: "2025.02 - 2025.03",
-      description: [
-        "MMORPG 게임 로스트아크의 경매장에서 아이템 및 가격을 설정해두고 해당 가격 이하의 매물이 올라오면 알 수 있도록 기획된 프로젝트",
-        "사용에 용이하도록 인게임 경매장과 UI를 최대한 비슷하게 가져갔고 유저마다 게임사에서 발급받을 수 있는 API 키를 입력받아 경매장을 지속적으로 읽도록 하였음",
-        "DB는 Firebase에 GCP를 통하여 배포",
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "TanStack Query",
+        "Zustand",
+        "Tailwind CSS",
+        "Chart.js",
+        "NestJS",
+        "Prisma",
+        "Supabase",
+        "AWS Amplify",
+        "AWS Lightsail",
       ],
-      stack: ["React", "Vite", "Zustand", "Emotion", "Radix-UI", "Firebase"],
       links: [
+        { label: "서비스 바로가기", href: "https://budget.kanggu7.com" },
         {
-          label: "당시 커뮤니티 홍보링크",
-          href: "https://www.inven.co.kr/board/lostark/4821/104253",
+          label: "Github (Frontend)",
+          href: "https://github.com/MoGyeongTae/account-book",
+        },
+        {
+          label: "Github (Backend)",
+          href: "https://github.com/MoGyeongTae/account-book-server",
         },
       ],
     },
@@ -390,6 +398,21 @@ export const profile = {
       stack: ["React-Native", "Expo", "Zustand", "Tailwind CSS"],
       links: [
         { label: "Github", href: "https://github.com/MoGyeongTae/gt-memo-app" },
+      ],
+    },
+    {
+      title: "웹 리듬게임 프로젝트",
+      period: "2026.10",
+      ongoing: true,
+      description: [
+        "웹 기반 리듬게임을 만들고 싶어서 시작하는 프로젝트",
+        "리듬게임 그래픽은 캔버스로 시작하여 Pixi로 전환하여 개발",
+        "별도의 채보 데이터를 통해 게임을 진행할 수 있으며 게임중 채보 데이터에 있는 시간초를 참고하여 판정을 저장함",
+        "채보 데이터는 직접 전부 만들면 좋겠지만 음악을 분석하여 기본적인 박자에 맞는 채보데이터를 만드는 프로젝트와 같이 진행 예정",
+      ],
+      stack: ["React", "Vite", "Pixi"],
+      links: [
+        { label: "Github", href: "https://github.com/MoGyeongTae/rhythm-gt" },
       ],
     },
     {
@@ -414,25 +437,41 @@ export const profile = {
       ],
       links: [
         {
-          label: "Github",
+          label: "Github (Frontend)",
           href: "https://github.com/MoGyeongTae/loa-schedule",
+        },
+        {
+          label: "Github (Backend)",
+          href: "https://github.com/MoGyeongTae/loa-schedule-server",
         },
       ],
     },
     {
-      title: "웹 리듬게임 프로젝트",
-      period: "2026.10",
-      ongoing: true,
+      title:
+        "로스트아크 게임 경매장 알리미 및 시세 차트 페이지 ( 프로젝트명 : 로아옥션 )",
+      period: "2025.02 - 2025.03",
       description: [
-        "웹 기반 리듬게임을 만들고 싶어서 시작하는 프로젝트",
-        "리듬게임 그래픽은 캔버스로 시작하여 Pixi로 전환하여 개발",
-        "별도의 채보 데이터를 통해 게임을 진행할 수 있으며 게임중 채보 데이터에 있는 시간초를 참고하여 판정을 저장함",
-        "채보 데이터는 직접 전부 만들면 좋겠지만 음악을 분석하여 기본적인 박자에 맞는 채보데이터를 만드는 프로젝트와 같이 진행 예정",
+        "MMORPG 게임 로스트아크의 경매장에서 아이템 및 가격을 설정해두고 해당 가격 이하의 매물이 올라오면 알 수 있도록 기획된 프로젝트",
+        "사용에 용이하도록 인게임 경매장과 UI를 최대한 비슷하게 가져갔고 유저마다 게임사에서 발급받을 수 있는 API 키를 입력받아 경매장을 지속적으로 읽도록 하였음",
+        "DB는 Firebase에 GCP를 통하여 배포",
       ],
-      stack: ["React", "Vite", "Pixi"],
+      stack: ["React", "Vite", "Zustand", "Emotion", "Radix-UI", "Firebase"],
       links: [
-        { label: "Github", href: "https://github.com/MoGyeongTae/rhythm-gt" },
+        {
+          label: "당시 커뮤니티 홍보링크",
+          href: "https://www.inven.co.kr/board/lostark/4821/104253",
+        },
       ],
+    },
+    {
+      title: "[외주] Authlabs 설문 작성 및 만족도 데이터 관리 페이지",
+      period: "2024.05",
+      description: [
+        "Authlabs(오스랩스) 외주 프로젝트",
+        "Authlabs가 진행하던 외주 프로젝트에 참여하였음",
+        "기능 중 설문조사 템플릿 관리, 설문조사 UI, 설문조사 데이터 엑셀 다운&업로드 구현 등을 담당",
+      ],
+      stack: ["Vue3", "Vite", "Pinia"],
     },
     // {
     //   title: "진행 중인 프로젝트명",
