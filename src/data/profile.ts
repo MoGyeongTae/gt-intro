@@ -350,6 +350,41 @@ export const profile = {
   ] satisfies Experience[],
   projects: [
     {
+      title: "월간 가계부 웹 서비스",
+      period: "2026.12 - 현재",
+      description: [
+        "월간 캘린더 기반으로 수입·지출·예산·정기·할부·통계를 한 화면에서 관리할 수 있는 풀스택 웹 가계부 프로젝트",
+        "기획·디자인·프론트엔드·백엔드·인프라 배포까지 전 과정을 직접 담당",
+        "Next.js(정적 Export)·TanStack Query·Zustand·Tailwind CSS·Chart.js로 프론트를 구성하고, 회원가입 없이 바로 기능을 써볼 수 있는 1클릭 체험 모드를 구현",
+        "NestJS·Prisma·Supabase(PostgreSQL)로 REST API와 JWT·Refresh 쿠키 인증을 구축",
+        "프론트는 AWS Amplify, 백엔드는 AWS Lightsail(Docker + Caddy 자동 HTTPS)로 분리 배포하여 운영 중",
+      ],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "TanStack Query",
+        "Zustand",
+        "Tailwind CSS",
+        "Chart.js",
+        "NestJS",
+        "Prisma",
+        "Supabase",
+        "AWS Amplify",
+        "AWS Lightsail",
+      ],
+      links: [
+        { label: "서비스 바로가기", href: "https://budget.kanggu7.com" },
+        {
+          label: "Github (Frontend)",
+          href: "https://github.com/MoGyeongTae/account-book",
+        },
+        {
+          label: "Github (Backend)",
+          href: "https://github.com/MoGyeongTae/account-book-server",
+        },
+      ],
+    },
+    {
       title: "[외주] Authlabs 설문 작성 및 만족도 데이터 관리 페이지",
       period: "2024.05",
       description: [
