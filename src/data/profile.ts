@@ -385,33 +385,6 @@ export const profile = {
       ],
     },
     {
-      title: "[외주] Authlabs 설문 작성 및 만족도 데이터 관리 페이지",
-      period: "2024.05",
-      description: [
-        "Authlabs(오스랩스) 외주 프로젝트",
-        "Authlabs가 진행하던 외주 프로젝트에 참여하였음",
-        "기능 중 설문조사 템플릿 관리, 설문조사 UI, 설문조사 데이터 엑셀 다운&업로드 구현 등을 담당",
-      ],
-      stack: ["Vue3", "Vite", "Pinia"],
-    },
-    {
-      title:
-        "로스트아크 게임 경매장 알리미 및 시세 차트 페이지 ( 프로젝트명 : 로아옥션 )",
-      period: "2025.02 - 2025.03",
-      description: [
-        "MMORPG 게임 로스트아크의 경매장에서 아이템 및 가격을 설정해두고 해당 가격 이하의 매물이 올라오면 알 수 있도록 기획된 프로젝트",
-        "사용에 용이하도록 인게임 경매장과 UI를 최대한 비슷하게 가져갔고 유저마다 게임사에서 발급받을 수 있는 API 키를 입력받아 경매장을 지속적으로 읽도록 하였음",
-        "DB는 Firebase에 GCP를 통하여 배포",
-      ],
-      stack: ["React", "Vite", "Zustand", "Emotion", "Radix-UI", "Firebase"],
-      links: [
-        {
-          label: "당시 커뮤니티 홍보링크",
-          href: "https://www.inven.co.kr/board/lostark/4821/104253",
-        },
-      ],
-    },
-    {
       title: "포스트잇 메모 앱",
       period: "2026.11",
       ongoing: true,
@@ -425,6 +398,21 @@ export const profile = {
       stack: ["React-Native", "Expo", "Zustand", "Tailwind CSS"],
       links: [
         { label: "Github", href: "https://github.com/MoGyeongTae/gt-memo-app" },
+      ],
+    },
+    {
+      title: "웹 리듬게임 프로젝트",
+      period: "2026.10",
+      ongoing: true,
+      description: [
+        "웹 기반 리듬게임을 만들고 싶어서 시작하는 프로젝트",
+        "리듬게임 그래픽은 캔버스로 시작하여 Pixi로 전환하여 개발",
+        "별도의 채보 데이터를 통해 게임을 진행할 수 있으며 게임중 채보 데이터에 있는 시간초를 참고하여 판정을 저장함",
+        "채보 데이터는 직접 전부 만들면 좋겠지만 음악을 분석하여 기본적인 박자에 맞는 채보데이터를 만드는 프로젝트와 같이 진행 예정",
+      ],
+      stack: ["React", "Vite", "Pixi"],
+      links: [
+        { label: "Github", href: "https://github.com/MoGyeongTae/rhythm-gt" },
       ],
     },
     {
@@ -455,19 +443,31 @@ export const profile = {
       ],
     },
     {
-      title: "웹 리듬게임 프로젝트",
-      period: "2026.10",
-      ongoing: true,
+      title:
+        "로스트아크 게임 경매장 알리미 및 시세 차트 페이지 ( 프로젝트명 : 로아옥션 )",
+      period: "2025.02 - 2025.03",
       description: [
-        "웹 기반 리듬게임을 만들고 싶어서 시작하는 프로젝트",
-        "리듬게임 그래픽은 캔버스로 시작하여 Pixi로 전환하여 개발",
-        "별도의 채보 데이터를 통해 게임을 진행할 수 있으며 게임중 채보 데이터에 있는 시간초를 참고하여 판정을 저장함",
-        "채보 데이터는 직접 전부 만들면 좋겠지만 음악을 분석하여 기본적인 박자에 맞는 채보데이터를 만드는 프로젝트와 같이 진행 예정",
+        "MMORPG 게임 로스트아크의 경매장에서 아이템 및 가격을 설정해두고 해당 가격 이하의 매물이 올라오면 알 수 있도록 기획된 프로젝트",
+        "사용에 용이하도록 인게임 경매장과 UI를 최대한 비슷하게 가져갔고 유저마다 게임사에서 발급받을 수 있는 API 키를 입력받아 경매장을 지속적으로 읽도록 하였음",
+        "DB는 Firebase에 GCP를 통하여 배포",
       ],
-      stack: ["React", "Vite", "Pixi"],
+      stack: ["React", "Vite", "Zustand", "Emotion", "Radix-UI", "Firebase"],
       links: [
-        { label: "Github", href: "https://github.com/MoGyeongTae/rhythm-gt" },
+        {
+          label: "당시 커뮤니티 홍보링크",
+          href: "https://www.inven.co.kr/board/lostark/4821/104253",
+        },
       ],
+    },
+    {
+      title: "[외주] Authlabs 설문 작성 및 만족도 데이터 관리 페이지",
+      period: "2024.05",
+      description: [
+        "Authlabs(오스랩스) 외주 프로젝트",
+        "Authlabs가 진행하던 외주 프로젝트에 참여하였음",
+        "기능 중 설문조사 템플릿 관리, 설문조사 UI, 설문조사 데이터 엑셀 다운&업로드 구현 등을 담당",
+      ],
+      stack: ["Vue3", "Vite", "Pinia"],
     },
     // {
     //   title: "진행 중인 프로젝트명",
