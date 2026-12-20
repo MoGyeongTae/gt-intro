@@ -437,8 +437,12 @@ export const profile = {
       ],
       links: [
         {
-          label: "Github",
+          label: "Github (Frontend)",
           href: "https://github.com/MoGyeongTae/loa-schedule",
+        },
+        {
+          label: "Github (Backend)",
+          href: "https://github.com/MoGyeongTae/loa-schedule-server",
         },
       ],
     },
