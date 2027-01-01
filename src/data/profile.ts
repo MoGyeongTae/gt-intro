@@ -350,6 +350,24 @@ export const profile = {
   ] satisfies Experience[],
   projects: [
     {
+      title: "AI 웹 QA 데스크톱 앱 (QA Pilot)",
+      period: "2026.12 - 현재",
+      description: [
+        "대상 웹 코드에 테스트 코드를 한 줄도 작성하지 않고, 한글 체크리스트만으로 로컬부터 운영 URL까지 자동 검증하는 데스크톱 AI 웹 QA 도구",
+        "초기 개발 속도와 Playwright(Node.js) 호환성을 위해 Electron(electron-vite)·React·TypeScript·SQLite 모노레포로 구축하되, 추후 Rust(Tauri) 기반 경량 데스크톱 앱이나 CLI·CI 환경으로 전환·확장할 수 있도록 코어 QA 엔진(packages/core)을 Electron 의존성 0%로 분리 설계",
+        "Playwright 0토큰 URL 크롤링·압축 후 LLM 1회 호출로 체크리스트 초안을 생성하고, 통과한 스텝을 시맨틱 로케이터로 컴파일해 2회차부터 AI 호출 0회로 고속 재실행",
+        "UI 변경 시 승인 기반 자가복구(Self-Healing), 실행 전/후 회귀 비교, 오류 판정 통일·예상 오류(401/403 등), 검증된 캐시의 표준 Playwright(.spec.ts) 코드 내보내기를 지원",
+        "커스텀 환경·역할별 다중 세션과 1st-party 한정(CDP Fetch) 커스텀 인증 헤더를 OS 네이티브 암호화(safeStorage)로 보관하며, BYOK API·로컬 CLI 이중 연결 및 6종 테마를 구현",
+        "단위 테스트 1,304개와 Electron E2E 12종·패키징 실기동 검증을 구축해 Windows 설치형·포터블(.exe)로 배포",
+      ],
+      stack: ["Electron", "React", "TypeScript", "Zustand", "Tailwind CSS", "Playwright", "SQLite", "Vitest"],
+      links: [
+        { label: "Windows 다운로드 (v0.1.0)", href: "https://github.com/MoGyeongTae/qa-pilot/releases/tag/v0.1.0" },
+        { label: "Github", href: "https://github.com/MoGyeongTae/qa-pilot" },
+        { label: "설계 문서 (Wiki)", href: "https://github.com/MoGyeongTae/qa-pilot/wiki" },
+      ],
+    },
+    {
       title: "월간 가계부 웹 서비스",
       period: "2026.12 - 현재",
       description: [
